@@ -1,0 +1,227 @@
+<div class="article-page" id="top">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" routerLink="/" aria-label="OAIO, accueil" (click)="closeMenu()">
+        <img src="assets/actualites/article-logo-header.svg" alt="" />
+      </a>
+
+      <button
+        #menuButton
+        class="menu-toggle"
+        type="button"
+        aria-controls="article-navigation"
+        [attr.aria-expanded]="menuOpen"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ menuOpen ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
+      </button>
+
+      <nav
+        class="primary-navigation"
+        id="article-navigation"
+        aria-label="Navigation principale"
+        [class.primary-navigation--open]="menuOpen"
+      >
+        <a routerLink="/agence" (click)="closeMenu()">Agence</a>
+        <a routerLink="/oiaomcp" (click)="closeMenu()">IA &amp; Agents</a>
+        <a routerLink="/academie" (click)="closeMenu()">Académie</a>
+        <a routerLink="/actualites" aria-current="page" (click)="closeMenu()">Actualités</a>
+        <a href="/#careers" (click)="closeMenu()">Nous rejoindre</a>
+        <a class="navigation-contact" href="/#contact" (click)="closeMenu()">
+          Contact
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-banner" aria-hidden="true">
+      <img
+        src="assets/actualites/article-julien-breton.png"
+        alt=""
+        fetchpriority="high"
+      />
+    </div>
+
+    <article aria-labelledby="article-title">
+      <section class="article-introduction section-pad">
+        <div class="article-grid content-width">
+          <div class="article-heading reveal">
+            <p class="eyebrow">Innovation &amp; IA, parole d’expert, Presse</p>
+            <h1 id="article-title">
+              <span>IA</span> en entreprise :<br />
+              de la course aux modèles<br />
+              au pilotage de la valeur.
+            </h1>
+            <p class="article-lead">
+              Chaque consultant évolue dans un collectif où la communication est simple, les idées
+              sont écoutées et l’entraide permet d’apprendre ensemble. Notre taille humaine favorise
+              un management de proximité, une vraie cohésion d’équipe et un accompagnement
+              personnalisé dans les parcours professionnels.
+            </p>
+          </div>
+
+          <figure class="article-introduction__image reveal">
+            <img
+              src="assets/actualites/article-bpce.png"
+              alt="Lumières et données évoquant l’analyse de modèles d’intelligence artificielle"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="article-column article-column--opening reveal">
+            <p class="article-paragraph article-paragraph--italic">
+              {{ rows[0].left.paragraphs[0] }}
+            </p>
+            @for (paragraph of rows[0].left.paragraphs.slice(1); track paragraph) {
+              <p class="article-paragraph">{{ paragraph }}</p>
+            }
+            <a
+              class="text-link"
+              href="https://www.larevuedudigital.com/le-groupe-bancaire-bpce-compare-de-pres-ses-modeles-dia/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Lire l’article dans La Revue du Digital
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="article-column reveal">
+            <p class="eyebrow">{{ rows[0].right.eyebrow }}</p>
+            @for (paragraph of rows[0].right.paragraphs; track paragraph) {
+              <p class="article-paragraph">{{ paragraph }}</p>
+            }
+          </div>
+        </div>
+      </section>
+
+      <div class="article-divider article-divider--data reveal" aria-hidden="true">
+        <img src="assets/actualites/article-data-layers.png" alt="" loading="lazy" />
+      </div>
+
+      <section class="article-body section-pad">
+        <div class="content-width">
+          <div class="article-grid article-grid--body">
+            @for (column of [rows[1].left, rows[1].right]; track $index) {
+              <div class="article-column reveal">
+                @if (column.eyebrow) {
+                  <p class="eyebrow">{{ column.eyebrow }}</p>
+                }
+                @for (paragraph of column.paragraphs; track paragraph) {
+                  <p class="article-paragraph">{{ paragraph }}</p>
+                }
+                @if (column.subheading) {
+                  <p class="eyebrow article-subheading">{{ column.subheading }}</p>
+                  @for (paragraph of column.subparagraphs ?? []; track paragraph) {
+                    <p class="article-paragraph">{{ paragraph }}</p>
+                  }
+                }
+                @if (column.emphasis) {
+                  <p class="article-paragraph article-paragraph--emphasis">
+                    {{ column.emphasis }}
+                  </p>
+                }
+              </div>
+            }
+
+            @for (column of [rows[2].left, rows[2].right]; track $index) {
+              <div class="article-column reveal">
+                @if (column.eyebrow) {
+                  <p class="eyebrow">{{ column.eyebrow }}</p>
+                }
+                @for (paragraph of column.paragraphs; track paragraph) {
+                  <p class="article-paragraph">{{ paragraph }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="takeaway-grid">
+            @for (takeaway of takeaways; track takeaway.title) {
+              <article class="takeaway-card reveal">
+                <p class="takeaway-card__category">{{ takeaway.category }}</p>
+                <h2>{{ takeaway.title }}</h2>
+                @for (paragraph of takeaway.paragraphs; track paragraph) {
+                  <p>{{ paragraph }}</p>
+                }
+                <span class="takeaway-card__link">
+                  {{ takeaway.linkText }} <span aria-hidden="true">→</span>
+                </span>
+              </article>
+            }
+          </div>
+        </div>
+      </section>
+
+      <div class="article-divider article-divider--city reveal" aria-hidden="true">
+        <img src="assets/actualites/article-city.png" alt="" loading="lazy" />
+      </div>
+
+      <section class="related-section section-pad" aria-labelledby="related-title">
+        <div class="content-width">
+          <h2 id="related-title" class="section-title reveal">À lire aussi</h2>
+
+          <div class="related-grid">
+            @for (article of relatedArticles; track article.title) {
+              <article class="related-card reveal">
+                <p class="related-card__category">{{ article.category }}</p>
+                <img [src]="article.image" [alt]="article.imageAlt" loading="lazy" />
+                <h3>{{ article.title }}</h3>
+                <p class="related-card__subtitle">{{ article.subtitle }}</p>
+                <p class="related-card__description">{{ article.description }}</p>
+                <span class="related-card__link">
+                  Lire l’article <span aria-hidden="true">→</span>
+                </span>
+              </article>
+            }
+          </div>
+
+          <a class="all-news-link reveal" routerLink="/actualites">
+            Voir toutes les actualités Infotel <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <a class="footer-logo" routerLink="/" aria-label="OAIO, retour à l’accueil">
+          <img src="assets/actualites/article-logo-footer.svg" alt="" />
+        </a>
+        <p>
+          Une équipe augmentée, qui associe conseil, IA<br class="desktop-break" />
+          et expérience digitale pour transformer les ambitions<br class="desktop-break" />
+          en usages concrets, adoptés et mesurables.
+        </p>
+      </div>
+
+      <div class="site-footer__links">
+        <div>
+          <h2>Navigation</h2>
+          <a routerLink="/agence">Agence</a>
+          <a routerLink="/oiaomcp">Agentic</a>
+          <a routerLink="/academie">Académie</a>
+          <a href="/#careers">Nous rejoindre</a>
+          <a href="/#contact">Contact</a>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href="mailto:contact@oaio.com">contact@oaio.com</a>
+          <a href="tel:+33155621920">01 55 62 19 20</a>
+          <p>13 Rue Madeleine Michelis,<br />92205 Neuilly-sur-Seine, France</p>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>© 2026 OAIO. An Infotel Group Company.</span>
+      <span>Politique de confidentialité</span>
+      <span>Mentions légales</span>
+      <span>Accessibilité : Non conforme</span>
+      <span>Gestion des cookies</span>
+    </div>
+  </footer>
+</div>

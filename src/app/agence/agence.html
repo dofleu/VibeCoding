@@ -1,0 +1,273 @@
+<div class="agency-page" id="top" (keydown.escape)="closeMenu(true)">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" href="#top" aria-label="OAIO, accueil" (click)="closeMenu()">
+        <img src="assets/agence/oaio-logo.svg" alt="" />
+      </a>
+
+      <button
+        #menuButton
+        class="menu-toggle"
+        type="button"
+        aria-controls="agency-navigation"
+        [attr.aria-expanded]="menuOpen"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ menuOpen ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
+      </button>
+
+      <nav
+        class="primary-navigation"
+        id="agency-navigation"
+        aria-label="Navigation principale"
+        [class.primary-navigation--open]="menuOpen"
+      >
+        <a class="is-current" routerLink="/agence" aria-current="page" (click)="closeMenu()">
+          Agence
+        </a>
+        <a routerLink="/oiaomcp" (click)="closeMenu()">IA &amp; Agents</a>
+        <a routerLink="/academie" (click)="closeMenu()">Académie</a>
+        <a routerLink="/actualites" (click)="closeMenu()">Actualités</a>
+        <span class="navigation-unavailable">Nous rejoindre</span>
+        <a class="navigation-contact" href="mailto:contact@oaio.com" (click)="closeMenu()">
+          Contact
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img
+        class="hero__image"
+        src="assets/agence/digital-universe.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content content-width">
+        <p class="eyebrow hero__eyebrow"><span aria-hidden="true"></span>Agence de conseil digital &amp; innovation</p>
+        <h1 id="hero-title">
+          Conseil digital &amp;<br />
+          <span>Innovation utile</span>
+        </h1>
+        <p class="hero__description">
+          Nous cadrons, concevons et construisons des solutions digitales, data et IA.<br
+            class="desktop-break"
+          />
+          Il ne s’agit pas d’une promesse qui reste sur des slides. Il s’agit de solutions claires,<br
+            class="desktop-break"
+          />
+          adoptées et mesurables.
+        </p>
+      </div>
+      <div class="hero__pagination" aria-hidden="true">
+        <img src="assets/agence/carousel-pagination.svg" alt="" />
+      </div>
+    </section>
+
+    <section class="section section--mist" id="apropos" aria-labelledby="about-title">
+      <div class="content-width about-layout">
+        <div class="about-copy">
+          <p class="eyebrow">À propos d’OAIO</p>
+          <h2 class="section-title" id="about-title">
+            La tech utile<br />
+            <span>pas théorique</span>
+          </h2>
+          <div class="body-copy">
+            <p>
+              OAIO est un cabinet de conseil spécialisé en transformation digitale et en intelligence
+              artificielle.
+            </p>
+            <p>
+              Notre rôle est d’aider les organisations à passer de l’intention à l’action : comprendre
+              les besoins, cadrer les priorités, concevoir les bons parcours et structurer la mise en
+              œuvre.
+            </p>
+            <p>
+              Nous avançons avec vos équipes pour créer des solutions utiles, mesurables et capables
+              de s’intégrer durablement dans leur quotidien.
+            </p>
+            <p>
+              Notre force : relier les enjeux métiers, les attentes utilisateurs et la capacité
+              d’exécution technique pour faire avancer les projets sans perdre en précision.
+            </p>
+          </div>
+        </div>
+        <div class="about-visual" aria-hidden="true">
+          <img class="about-visual__background" src="assets/agence/about-background.jpg" alt="" />
+          <div class="about-visual__frame">
+            <img class="about-visual__image" src="assets/agence/about-image.png" alt="" />
+            <img class="about-visual__mark" src="assets/agence/vision-mark.svg" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="groupe" aria-labelledby="group-title">
+      <div class="content-width">
+        <p class="eyebrow">La force d’un grand groupe numérique</p>
+        <h2 class="section-title" id="group-title">
+          La force d’un groupe<br />
+          <span>l’agilité d’une agence</span>
+        </h2>
+        <div class="body-copy group-copy">
+          <p>
+            <strong>OAIO est une filiale du groupe Infotel.</strong> OAIO bénéficie de l’ancrage du
+            groupe Infotel, acteur français du conseil et des services numériques, fondé en 1979 et
+            coté en bourse depuis 1999. Avec plus de 3 000 collaborateurs, Infotel accompagne de
+            grandes organisations dans leurs projets de transformation digitale, de développement
+            logiciel, de data et d’optimisation des systèmes d’information.
+          </p>
+          <p>
+            Cette appartenance donne à OAIO un cadre solide, tout en préservant son agilité, sa
+            culture de l’innovation et son expertise en intelligence artificielle.
+          </p>
+        </div>
+
+        <div class="expertise-grid">
+          @for (expertise of expertises; track expertise.number) {
+            <article class="expertise-card">
+              <span class="card-number">{{ expertise.number }}</span>
+              <h3>{{ expertise.title }}</h3>
+              <p>{{ expertise.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist vision-section" id="vision" aria-labelledby="vision-title">
+      <div class="content-width vision-layout">
+        <div class="vision-image">
+          <img src="assets/agence/our-vision.png" alt="" />
+        </div>
+        <div class="vision-copy">
+          <p class="eyebrow">Notre vision</p>
+          <h2 class="section-title" id="vision-title">
+            Réinventer les usages,
+            <span>augmenter les expertises</span> et créer de la valeur
+          </h2>
+          <div class="body-copy">
+            <p><strong>Faire de l’IA un levier concret, pas une promesse abstraite !</strong></p>
+            <p>
+              L’IA, la data et le digital n’ont de valeur que lorsqu’ils améliorent les décisions,
+              simplifient les actions et les processus et renforcent la performance des équipes.
+            </p>
+            <p>
+              Notre vision est simple : aider les organisations à adopter ces technologies avec
+              méthode, sans effet de mode, pour créer des solutions réellement comprises et utilisées.
+            </p>
+            <p>
+              Tous nos consultants sont « augmentés » : ils s’appuient sur l’IA pour analyser plus
+              vite, concevoir mieux et accompagner les projets avec plus de performance.
+            </p>
+          </div>
+          <div class="vision-tags" aria-label="Nos engagements">
+            <span>#UsagesDurables</span>
+            <span>#ConsultantsAugmentés</span>
+            <span>#DigitalMaîtrisé</span>
+            <span>#DataConcrète</span>
+            <span>#IAUtile</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark culture-section" id="culture" aria-labelledby="culture-title">
+      <div class="content-width">
+        <p class="eyebrow">Culture OAIO</p>
+        <h2 class="section-title" id="culture-title">
+          Une agence de transformation.<br />
+          <span>Une culture très humaine.</span>
+        </h2>
+        <p class="culture-copy">
+          Nous partons du réel, travaillons avec les équipes et cherchons des transformations utiles,
+          compréhensibles et adoptables. La technologie est un levier, jamais une finalité.
+        </p>
+        <ul class="values-list" aria-label="Valeurs OAIO">
+          @for (value of values; track value) {
+            <li>{{ value }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--white" id="reperes" aria-labelledby="figures-title">
+      <div class="content-width">
+        <p class="eyebrow">Chiffres clés</p>
+        <h2 class="section-title" id="figures-title">
+          OAIO en quelques<br />
+          <span>repères</span>
+        </h2>
+        <div class="body-copy figures-intro">
+          <p><strong>Des chiffres clés pour mesurer notre présence et notre capacité d’action.</strong></p>
+          <p>
+            Des indicateurs simples pour comprendre notre taille, notre présence et notre capacité à
+            accompagner des projets digitaux, data et IA dans la durée.
+          </p>
+        </div>
+        <div class="figures-grid">
+          @for (figure of keyFigures; track figure.label) {
+            <article class="figure-card">
+              <img [src]="'assets/agence/' + figure.icon" alt="" aria-hidden="true" />
+              <strong class="figure-card__value">{{ figure.value }}</strong>
+              <span class="figure-card__rule" aria-hidden="true"></span>
+              <h3>{{ figure.label }}</h3>
+              <p>{{ figure.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-banner" id="contact" aria-labelledby="contact-title">
+      <div class="content-width contact-banner__inner">
+        <h2 id="contact-title">Un métier, une organisation ou un usage à transformer&nbsp;?</h2>
+        <a href="mailto:contact@oaio.com?subject=Parlons%20de%20mon%20projet">
+          Parlons-en <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <a class="footer-logo" href="#top" aria-label="OAIO, retour en haut de page">
+          <img src="assets/agence/footer-logo.svg" alt="" />
+        </a>
+        <p>
+          Une équipe augmentée, qui associe conseil, IA<br class="desktop-break" />
+          et expérience digitale pour transformer les ambitions<br class="desktop-break" />
+          en usages concrets, adoptés et mesurables.
+        </p>
+      </div>
+
+      <div class="site-footer__links">
+        <div>
+          <h2>Navigation</h2>
+          <a routerLink="/agence">Agence</a>
+          <a routerLink="/oiaomcp">Agentic</a>
+          <a routerLink="/academie">Académie</a>
+          <span class="navigation-unavailable">Nous rejoindre</span>
+          <a href="mailto:contact@oaio.com">Contact</a>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href="mailto:contact@oaio.com">contact@oaio.com</a>
+          <a href="tel:+33155621920">01 55 62 19 20</a>
+          <p>13 Rue Madeleine Michelis,<br />92205 Neuilly-sur-Seine, France</p>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>© 2026 OAIO. AN INFOTEL GROUP COMPANY.</span>
+      <span>Politique de confidentialité</span>
+      <span>Mentions légales</span>
+      <span>Accessibilité : Non conforme</span>
+      <span>Gestion des cookies</span>
+    </div>
+  </footer>
+</div>

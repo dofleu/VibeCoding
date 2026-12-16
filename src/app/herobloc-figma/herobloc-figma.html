@@ -1,0 +1,33 @@
+<section class="herobloc-container">
+  <div class="herobloc-content">
+    <div class="text-section">
+      <div class="text-block">
+        <h1 class="title">{{ title }}</h1>
+        <p class="body">{{ body }}</p>
+      </div>
+      <div class="button-group">
+        <button class="btn btn-primary">{{ btnTxt }}</button>
+        <button class="btn btn-secondary">{{ btnTxt }}</button>
+      </div>
+    </div>
+
+    <div class="pricing-card">
+      <div class="card-header">
+        <h2 class="card-title">{{ cardTitle }}</h2>
+        <div class="price-display">
+          <span class="currency">$</span>
+          <span class="amount">{{ price }}</span>
+          <span class="period">/mo</span>
+        </div>
+      </div>
+
+      <ul class="features-list">
+        <li *ngFor="let feature of features" class="feature-item">
+          {{ feature }}
+        </li>
+      </ul>
+
+      <button class="btn btn-card">Button</button>
+    </div>
+  </div>
+</section>

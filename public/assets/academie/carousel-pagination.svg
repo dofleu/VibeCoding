@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="82.0194" height="7.45631" viewBox="0 0 82.0194 7.45631" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Pagination du carrousel" clip-path="url(#clip0_0_4789)">
+<ellipse id="Indicateur de page" cx="3.72815" cy="3.72816" rx="3.72815" ry="3.72816" fill="white"/>
+<ellipse id="Indicateur de page_2" cx="22.3689" cy="3.72816" rx="3.72815" ry="3.72816" fill="white" fill-opacity="0.376471"/>
+<ellipse id="Indicateur de page_3" cx="41.0098" cy="3.72808" rx="3.72815" ry="3.72816" fill="white" fill-opacity="0.376471"/>
+<ellipse id="Indicateur de page_4" cx="59.6503" cy="3.72808" rx="3.72815" ry="3.72816" fill="white" fill-opacity="0.376471"/>
+<ellipse id="Indicateur de page_5" cx="78.2912" cy="3.72808" rx="3.72815" ry="3.72816" fill="white" fill-opacity="0.376471"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4789">
+<rect width="82.0194" height="7.45631" fill="white"/>
+</clipPath>
+</defs>
+</svg>

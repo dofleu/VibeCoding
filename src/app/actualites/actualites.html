@@ -1,0 +1,180 @@
+<div class="news-page" id="top" (keydown.escape)="closeMenu(true)">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" routerLink="/" aria-label="OAIO, accueil" (click)="closeMenu()">
+        <img src="assets/actualites/oaio-logo.svg" alt="" />
+      </a>
+
+      <button
+        #menuButton
+        class="menu-toggle"
+        type="button"
+        aria-controls="actualities-navigation"
+        [attr.aria-expanded]="menuOpen"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ menuOpen ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
+      </button>
+
+      <nav
+        class="primary-navigation"
+        id="actualities-navigation"
+        aria-label="Navigation principale"
+        [class.primary-navigation--open]="menuOpen"
+      >
+        <a routerLink="/agence" (click)="closeMenu()">Agence</a>
+        <a routerLink="/oiaomcp" (click)="closeMenu()">IA &amp; Agents</a>
+        <a routerLink="/academie" (click)="closeMenu()">Académie</a>
+        <a
+          class="is-current"
+          routerLink="/actualites"
+          aria-current="page"
+          (click)="closeMenu()"
+        >
+          Actualités
+        </a>
+        <a href="/#careers" (click)="closeMenu()">Nous rejoindre</a>
+        <a class="navigation-contact" href="mailto:contact@oaio.com" (click)="closeMenu()">
+          Contact
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__image" src="assets/actualites/digital-universe.png" alt="" />
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content content-width">
+        <p class="eyebrow hero__eyebrow"><span aria-hidden="true"></span>Actualités - IA - Métiers - Projets</p>
+        <h1 id="hero-title">
+          Salon de la Data &amp;<br />
+          <span>La data &amp; de l’IA</span>
+        </h1>
+        <p class="hero__description">
+          Le 22 septembre, plusieurs collaborateurs Infotel ont participé au Salon de la Data &amp; de
+          l’IA à Nantes. Plutôt que de dresser la liste des technologies et tendances présentées,
+          nous leur avons demandé ce qui les avait réellement intéressés et ce qu’ils en retenaient
+          pour leurs projets.
+        </p>
+      </div>
+      <div class="hero__pagination" aria-hidden="true">
+        <img src="assets/academie/carousel-pagination.svg" alt="" />
+      </div>
+    </section>
+
+    <section class="section section--mist selection-section" aria-labelledby="selection-title">
+      <div class="content-width">
+        <p class="eyebrow">Sélection OAIO</p>
+        <h2 class="section-title" id="selection-title">
+          Les actualités Infotel<br />
+          <span>qui nous concernent.</span>
+        </h2>
+        <p class="section-intro">
+          OAIO s’inscrit dans l’écosystème Infotel. Nous sélectionnons ici les contenus Groupe qui
+          éclairent directement les transformations des métiers, des pratiques et des organisations.
+        </p>
+
+        <div class="news-grid">
+          @for (article of articles; track article.number) {
+            <article class="news-card">
+              <div class="news-card__meta">
+                <span>{{ article.category }}</span>
+                <span class="news-card__number">{{ article.number }}</span>
+              </div>
+              <h3>{{ article.title }}</h3>
+              <p [class.news-card__excerpt--italic]="article.italic">{{ article.excerpt }}</p>
+              @if (article.internalLink) {
+                <a [routerLink]="article.internalLink">
+                  Lire l’article <span aria-hidden="true">→</span>
+                </a>
+              } @else {
+                <a href="https://www.infotel.com" target="_blank" rel="noopener noreferrer">
+                  Lire sur Infotel.com <span aria-hidden="true">→</span>
+                </a>
+              }
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <div class="news-artwork" aria-hidden="true">
+      <img src="assets/actualites/data-blocks.png" alt="" />
+    </div>
+
+    <section class="section section--dark topics-section" aria-labelledby="topics-title">
+      <div class="content-width">
+        <p class="eyebrow">Nos sujets</p>
+        <h2 class="section-title" id="topics-title">
+          IA, métiers, Product, Agile.<br />
+          <span>Et surtout le terrain.</span>
+        </h2>
+        <p class="section-intro">
+          Nous privilégions les retours d’expérience, les projets clients et les points de vue qui
+          montrent comment les nouvelles technologies modifient concrètement le travail, les
+          compétences et les organisations.
+        </p>
+
+        <div class="topic-grid">
+          @for (topic of topics; track topic.number) {
+            <article class="topic-card">
+              <span class="card-number">{{ topic.number }}</span>
+              <h3>{{ topic.title }}</h3>
+              <p>{{ topic.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="infotel-banner" aria-labelledby="infotel-title">
+      <div class="content-width infotel-banner__inner">
+        <h2 id="infotel-title">Retrouvez toutes les actualités du Groupe Infotel.</h2>
+        <a href="https://www.infotel.com" target="_blank" rel="noopener noreferrer">
+          Voir Infotel.com <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <a class="footer-logo" routerLink="/" aria-label="OAIO, retour à l’accueil">
+          <img src="assets/agence/footer-logo.svg" alt="" />
+        </a>
+        <p>
+          Une équipe augmentée, qui associe conseil, IA<br class="desktop-break" />
+          et expérience digitale pour transformer les ambitions<br class="desktop-break" />
+          en usages concrets, adoptés et mesurables.
+        </p>
+      </div>
+
+      <div class="site-footer__links">
+        <div>
+          <h2>Navigation</h2>
+          <a routerLink="/agence">Agence</a>
+          <a routerLink="/oiaomcp">Agentic</a>
+          <a routerLink="/academie">Académie</a>
+          <a href="/#careers">Nous rejoindre</a>
+          <a href="mailto:contact@oaio.com">Contact</a>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href="mailto:contact@oaio.com">contact@oaio.com</a>
+          <a href="tel:+33155621920">01 55 62 19 20</a>
+          <p>13 Rue Madeleine Michelis,<br />92205 Neuilly-sur-Seine, France</p>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>© 2026 OAIO. AN INFOTEL GROUP COMPANY.</span>
+      <span>Politique de confidentialité</span>
+      <span>Mentions légales</span>
+      <span>Accessibilité : Non conforme</span>
+      <span>Gestion des cookies</span>
+    </div>
+  </footer>
+</div>

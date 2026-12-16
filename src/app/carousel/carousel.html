@@ -1,0 +1,21 @@
+<section class="carousel" aria-labelledby="carousel-title">
+  <header class="carousel__header">
+    <div class="carousel__intro">
+      <span class="carousel__eyebrow"><i></i> Digital agency</span>
+      <h2 id="carousel-title">We Design Brands</h2>
+      <p>From idea to execution we craft modern digital experiences that help startups and businesses grow faster.</p>
+      <a class="carousel__cta" href="#contact">Free 15-min intro call <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="carousel__controls" aria-label="Carousel controls">
+      <button type="button" (click)="scroll(-1)" aria-label="Previous slide">←</button>
+      <button type="button" (click)="scroll(1)" aria-label="Next slide">→</button>
+    </div>
+  </header>
+
+  <div #track class="carousel__track" tabindex="0" aria-label="Agency projects">
+    <article class="carousel__slide" *ngFor="let item of items">
+      <img [src]="item.image" [alt]="item.alt" />
+      <div class="carousel__caption">{{ item.title }}</div>
+    </article>
+  </div>
+</section>

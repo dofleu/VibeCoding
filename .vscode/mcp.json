@@ -1,0 +1,49 @@
+{
+  // For more information, visit: https://angular.dev/ai/mcp
+  "mcpServers": {
+    "angular-cli": {
+      "command": "npx",
+      "args": ["-y", "@angular/cli", "mcp"]
+    },
+    "a11y-color": {
+      "command": "node",
+      "args": [
+        "/Users/fleurydominique/Documents/WEBAPPS/a11y-agents-kit/packages/mcp-a11y-color/dist/index.js"
+      ]
+    },
+    "a11y-readability": {
+      "command": "node",
+      "args": [
+        "/Users/fleurydominique/Documents/WEBAPPS/a11y-agents-kit/packages/mcp-a11y-readability/dist/index.js"
+      ]
+    },
+    "auditor-core": {
+      "command": "node",
+      "args": [
+        "/Users/fleurydominique/Documents/WEBAPPS/a11y-agents-kit/packages/mcp-auditor-core/dist/index.js"
+      ]
+    },
+    "nvda-auditor": {
+      "command": "node",
+      "args": [
+        "/Users/fleurydominique/Documents/WEBAPPS/a11y-agents-kit/packages/mcp-nvda-auditor/dist/index.js"
+      ]
+    },
+    "virtual-screen-reader": {
+      "command": "node",
+      "args": [
+        "/Users/fleurydominique/Documents/WEBAPPS/a11y-agents-kit/packages/mcp-virtual-screen-reader-auditor/dist/index.js"
+      ]
+    },
+    "voiceover-auditor": {
+      "command": "node",
+      "args": [
+        "/Users/fleurydominique/Documents/WEBAPPS/a11y-agents-kit/packages/mcp-voiceover-auditor/dist/index.js"
+      ]
+    },
+    "puppeteer": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer"]
+    }
+  }
+}

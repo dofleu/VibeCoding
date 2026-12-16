@@ -1,0 +1,356 @@
+<div class="oaio-page" id="top">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" href="#top" aria-label="OAIO, accueil">
+        <img src="assets/oiaomcp/oaio-logo.svg" alt="" />
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="primary-navigation"
+        [attr.aria-expanded]="menuOpen"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ menuOpen ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
+      </button>
+
+      <nav
+        class="primary-navigation"
+        id="primary-navigation"
+        aria-label="Navigation principale"
+        [class.primary-navigation--open]="menuOpen"
+      >
+        <a routerLink="/agence" (click)="closeMenu()">Agence</a>
+        <a routerLink="/oiaomcp" (click)="closeMenu()">IA &amp; Agents</a>
+        <a routerLink="/academie" (click)="closeMenu()">Académie</a>
+        <a routerLink="/actualites" (click)="closeMenu()">Actualités</a>
+        <a href="#careers" (click)="closeMenu()">Nous rejoindre</a>
+        <a class="navigation-contact" href="#contact" (click)="closeMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__image" src="assets/oiaomcp/home/hero.png" alt="" />
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content content-width reveal">
+        <p class="eyebrow hero__eyebrow"><span></span>Talents augmentés · Excellence technique</p>
+        <h1 id="hero-title">
+          Des équipes<br />
+          <span>augmentées</span><br />
+          par la pratique.
+        </h1>
+        <p class="hero__description">
+          Des experts de la transformation, augmentés et engagés pour l’avenir.
+        </p>
+      </div>
+      <div class="hero__pagination" aria-hidden="true">
+        <img src="assets/oiaomcp/carousel-pagination.svg" alt="" />
+      </div>
+    </section>
+
+    <nav class="hero-baseline" aria-label="Nos engagements">
+      <a href="#approche"><span>O</span>bserver</a>
+      <span class="hero-baseline__separator" aria-hidden="true"></span>
+      <a href="#careers"><span>A</span>ugmenter</a>
+      <span class="hero-baseline__separator" aria-hidden="true"></span>
+      <a href="#academie"><span>I</span>nnover</a>
+      <span class="hero-baseline__separator" aria-hidden="true"></span>
+      <a href="#contact"><span>O</span>pérer</a>
+    </nav>
+
+    <section class="section section--mist" id="agents" aria-labelledby="agents-title">
+      <div class="content-width introduction">
+        <div class="introduction__copy reveal">
+          <p class="eyebrow">IA &amp; Agents</p>
+          <h2 class="section-title" id="agents-title">
+            Passer de l’IA testée,<br />
+            <span>à l’IA adoptée.</span>
+          </h2>
+          <p class="section-intro">
+            OAIO transforme les ambitions IA, data et digitales en solutions qui vivent dans le
+            quotidien des équipes. Nous partons de vos enjeux métier, cadrons les bons cas d’usage,
+            puis construisons des systèmes fiables, adoptés et mesurables.
+          </p>
+
+          <div class="highlight-grid">
+            @for (highlight of highlights; track highlight.title) {
+              <article class="highlight-card reveal">
+                <h3>{{ highlight.title }}</h3>
+                <p>{{ highlight.description }}</p>
+              </article>
+            }
+          </div>
+        </div>
+        <img
+          class="introduction__image reveal"
+          src="assets/oiaomcp/home/ai-workshop.png"
+          alt=""
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <section class="section section--white" id="approche" aria-labelledby="approach-title">
+      <div class="content-width">
+        <p class="eyebrow reveal">Approche</p>
+        <h2 class="section-title reveal" id="approach-title">
+          Une manière d’intervenir<br />
+          <span>claire et progressive.</span>
+        </h2>
+        <p class="section-intro reveal">
+          OAIO accompagne les organisations du cadrage jusqu’à l’adoption, avec une logique simple :
+          partir d’un besoin concret, tester vite, construire le bon socle et transmettre aux équipes.
+        </p>
+
+        <div class="approach-grid">
+          @for (step of approach; track step.number) {
+            <article class="approach-card reveal">
+              <span class="card-number">{{ step.number }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist client-section" aria-labelledby="clients-title">
+      <div class="content-width">
+        <div class="client-introduction">
+          <img
+            class="client-introduction__image reveal"
+            src="assets/oiaomcp/home/client-office.png"
+            alt=""
+            loading="lazy"
+          />
+          <div class="client-introduction__copy reveal">
+            <p class="eyebrow">Grands comptes</p>
+            <h2 class="section-title" id="clients-title">
+              Des acteurs<br />
+              de références,<br />
+              <span>déjà engagés.</span>
+            </h2>
+            <p class="section-intro">
+              Quelques organisations avec lesquelles les sujets d’IA, de transformation et
+              d’industrialisation se posent à un niveau d’exigence élevé.
+            </p>
+          </div>
+        </div>
+
+        <div class="client-carousel" role="region" aria-label="Références clients">
+          <div class="client-carousel__viewport">
+            <div
+              class="client-carousel__track"
+              [class.client-carousel__track--paused]="logosPaused"
+            >
+              <div class="client-carousel__set">
+                @for (client of clients; track client.name) {
+                  <div class="client-logo">
+                    <img [src]="client.src" [alt]="client.name" loading="lazy" />
+                  </div>
+                }
+              </div>
+              <div class="client-carousel__set" aria-hidden="true">
+                @for (client of clients; track client.name) {
+                  <div class="client-logo">
+                    <img [src]="client.src" alt="" loading="lazy" />
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <button
+            class="carousel-toggle"
+            type="button"
+            [attr.aria-pressed]="logosPaused"
+            (click)="toggleLogos()"
+          >
+            {{ logosPaused ? 'Relancer le défilement' : 'Mettre le défilement en pause' }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section careers-section" id="careers" aria-labelledby="careers-title">
+      <div class="content-width careers-layout">
+        <div class="careers-copy reveal">
+          <p class="eyebrow">Nous rejoindre</p>
+          <h2 class="section-title" id="careers-title">
+            Adoptez une équipe<br />
+            <span>qui transforme le réel.</span>
+          </h2>
+          <p class="section-intro">
+            Chez OAIO, les missions mêlent conseil, produit, data, cloud et IA. On cherche des
+            profils qui veulent construire, apprendre vite et voir l’impact de leur travail.
+          </p>
+
+          <ul class="benefit-list">
+            @for (benefit of careerBenefits; track benefit.title) {
+              <li class="benefit-card reveal">
+                <span class="benefit-card__icon">
+                  <img [src]="benefit.icon" alt="" />
+                </span>
+                <span>{{ benefit.title }}</span>
+              </li>
+            }
+          </ul>
+          <a
+            class="button button--orange"
+            href="mailto:contact@oaio.com?subject=Candidature%20OAIO"
+          >
+            Voir les rôles ouverts <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <img
+          class="careers-image reveal"
+          src="assets/oiaomcp/home/careers-team.png"
+          alt=""
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <section class="section section--dark academy-section" id="academie" aria-labelledby="academy-title">
+      <div class="content-width">
+        <p class="eyebrow reveal">OAIO Académie</p>
+        <h2 class="section-title reveal" id="academy-title">
+          Passer de l’IA comprise<br />
+          <span>à l’IA pratiquée.</span>
+        </h2>
+        <p class="section-intro reveal">
+          OAIO Académie aide les équipes à comprendre les outils, tester les bons gestes et repartir
+          avec des méthodes directement utilisables dans leurs métiers.
+        </p>
+
+        <ol class="academy-timeline">
+          @for (step of academySteps; track step.title) {
+            <li class="academy-step reveal">
+              <span class="academy-step__marker" aria-hidden="true"></span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </li>
+          }
+        </ol>
+
+        <div class="academy-programs">
+          @for (program of academyPrograms; track program.title) {
+            <article class="academy-program reveal">
+              <p class="card-number">{{ program.title }}</p>
+              <p>{{ program.description }}</p>
+            </article>
+          }
+        </div>
+
+        <a class="button button--orange academy-cta" routerLink="/academie">
+          Choisir son parcours <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--mist contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="content-width contact-layout">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Le constat</p>
+          <h2 class="section-title" id="contact-title">
+            Prêt à transformer.<br />
+            <span>une idée en projet concret.</span>
+          </h2>
+          <p class="section-intro">
+            Expliquez-nous votre enjeu. Nous vous aidons à cadrer la bonne approche IA, data,
+            expérience digitale, automatisation ou adoption.
+          </p>
+
+          <div class="contact-cards">
+            @for (card of contactCards; track card.title) {
+              <article class="contact-card reveal">
+                <span class="contact-card__icon">
+                  <img [src]="card.icon" alt="" />
+                </span>
+                <h3>{{ card.title }}</h3>
+                <p>{{ card.description }}</p>
+              </article>
+            }
+          </div>
+          <a class="button button--orange" href="mailto:contact@oaio.com">
+            Parlons-en <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="contact-illustration reveal" aria-hidden="true">
+          <div class="dot-pattern"></div>
+          <div class="mockup-card">
+            <div class="mockup-card__top">
+              <span></span><span></span><span></span>
+              <i></i>
+            </div>
+            <div class="mockup-card__canvas">
+              <div class="mockup-card__cross">
+                <span></span><span></span>
+              </div>
+              <div class="mockup-card__notification">
+                <img src="assets/oiaomcp/home/icon-message.svg" alt="" />
+              </div>
+            </div>
+            <div class="mockup-card__lines">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <span>KPI growth</span>
+            <img src="assets/oiaomcp/home/icon-growth.svg" alt="" />
+            <i></i>
+          </div>
+          <div class="user-card">
+            <span class="user-card__icon">
+              <img src="assets/oiaomcp/home/icon-user.svg" alt="" />
+            </span>
+            <span><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <a class="footer-logo" href="#top" aria-label="OAIO, retour en haut de page">
+          <img src="assets/oiaomcp/oaio-mark-footer.svg" alt="" />
+        </a>
+        <p>
+          Une équipe augmentée, qui associe conseil, IA<br class="desktop-break" />
+          et expérience digitale pour transformer les ambitions<br class="desktop-break" />
+          en usages concrets, adoptés et mesurables.
+        </p>
+      </div>
+
+      <div class="site-footer__links">
+        <div>
+          <h2>Navigation</h2>
+          <a routerLink="/agence">Agence</a>
+          <a routerLink="/oiaomcp">Agentic</a>
+          <a routerLink="/academie">Académie</a>
+          <a href="#careers">Nous rejoindre</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href="mailto:contact@oaio.com">contact@oaio.com</a>
+          <a href="tel:+33155621920">01 55 62 19 20</a>
+          <p>13 Rue Madeleine Michelis,<br />92205 Neuilly-sur-Seine, France</p>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>© 2026 OAIO. An Infotel Group Company.</span>
+      <span>Politique de confidentialité</span>
+      <span>Mentions légales</span>
+      <span>Accessibilité : Non conforme</span>
+      <span>Gestion des cookies</span>
+    </div>
+  </footer>
+</div>

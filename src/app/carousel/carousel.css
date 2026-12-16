@@ -1,0 +1,20 @@
+:host { display: block; font-family: Roboto; }
+.carousel { overflow: hidden; padding: 3rem 0 0; background: #fff; color: #0b0b0b; }
+.carousel__header { display: flex; justify-content: center; position: relative; padding: 0 1rem 2rem; text-align: center; }
+.carousel__intro { max-width: 560px; }
+.carousel__eyebrow { display: inline-flex; align-items: center; gap: .35rem; margin-bottom: 1rem; padding: .2rem .5rem; border: 1px solid #e8e8e8; border-radius: 999px; font-size: .62rem; font-weight: 700; text-transform: uppercase; }
+.carousel__eyebrow i { width: .35rem; height: .35rem; border-radius: 50%; background: #ff6a1a; }
+.carousel h2 { margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.05em; }
+.carousel__intro p { max-width: 390px; margin: 1rem auto 1.25rem; color: #606060; font-size: .8rem; line-height: 1.5; }
+.carousel__cta { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem .85rem; border-radius: 999px; background: #0b0b0b; color: #fff; font-size: .7rem; text-decoration: none; }
+.carousel__cta span { display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #fff; color: #0b0b0b; }
+.carousel__controls { position: absolute; right: 1rem; bottom: 2rem; display: flex; gap: .4rem; }
+.carousel__controls button { width: 2rem; height: 2rem; border: 1px solid #dfe1e3; border-radius: 50%; background: #fff; color: #0b0b0b; cursor: pointer; }
+.carousel__controls button:hover { background: #0b0b0b; color: #fff; }
+.carousel__track { display: flex; gap: .75rem; overflow-x: auto; padding: 0 0 1rem; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.carousel__track:focus { outline: 2px solid #4776df; outline-offset: -2px; }
+.carousel__slide { position: relative; flex: 0 0 min(29vw, 420px); aspect-ratio: 1.45; overflow: hidden; border: .5rem solid #f5f5f2; border-radius: 1rem; scroll-snap-align: start; box-sizing: border-box; }
+.carousel__slide:first-child { margin-left: max(0rem, calc((100% - 1250px) / 2)); }
+.carousel__slide img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.carousel__caption { position: absolute; right: .75rem; bottom: .75rem; padding: .35rem .5rem; border-radius: .25rem; background: rgba(0,0,0,.68); color: #fff; font-size: .65rem; }
+@media (max-width: 700px) { .carousel { padding-top: 2rem; } .carousel__controls { position: static; justify-content: center; margin-top: 1rem; } .carousel__slide { flex-basis: 82vw; } .carousel__slide:first-child { margin-left: 1rem; } }

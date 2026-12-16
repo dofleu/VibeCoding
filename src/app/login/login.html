@@ -1,0 +1,77 @@
+<main class="login-page">
+  <header class="topbar">
+    <div class="topbar-actions">
+      <button class="notification-button" type="button" aria-label="Notifications">
+        <img [src]="assets.notification" alt="" />
+        <span class="notification-dot"></span>
+      </button>
+      <div class="profile">
+        <div class="profile-copy">
+          <strong>Thomas DUPONT</strong>
+          <span>Product owner</span>
+        </div>
+        <img class="profile-avatar" [src]="assets.avatar" alt="Thomas DUPONT" />
+        <img class="profile-chevron" [src]="assets.chevron" alt="" />
+      </div>
+    </div>
+  </header>
+
+  <section class="login-content" aria-labelledby="page-title">
+    <h1 id="page-title">Sign In</h1>
+
+    <div class="login-card">
+      <section class="brand-panel" aria-label="Infotel Augmented Solutions">
+        <img class="brand-logo" [src]="assets.logo" alt="Infotel Augmented Solutions" />
+        <p>Empower your teams with smart,<br />integrated AI solutions.</p>
+        <img class="brand-illustration" [src]="assets.illustration" alt="" />
+      </section>
+
+      <section class="form-panel">
+        <p class="eyebrow">Start for free</p>
+        <h2>Sign In to IAS</h2>
+
+        <form (ngSubmit)="submit()" #loginForm="ngForm">
+          <label for="email">Email</label>
+          <div class="input-wrap" [class.input-error]="loginForm.submitted && !email">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              required
+              [(ngModel)]="email"
+            />
+            <img [src]="assets.envelope" alt="" />
+          </div>
+
+          <label for="password">Password</label>
+          <div class="input-wrap" [class.input-error]="loginForm.submitted && !password">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="6+ Characters, 1 Capital letter"
+              autocomplete="current-password"
+              required
+              minlength="6"
+              [(ngModel)]="password"
+            />
+            <img [src]="assets.lock" alt="" />
+          </div>
+
+          <button class="submit-button" type="submit">Log In</button>
+          <p class="form-message" aria-live="polite">
+            @if (submitted && loginForm.invalid) {
+              Please enter a valid email and password.
+            } @else if (submitted) {
+              Welcome back, {{ email }}.
+            }
+          </p>
+        </form>
+
+        <p class="account-link">Forgot your password? <a href="#">Sign Up ?</a></p>
+      </section>
+    </div>
+  </section>
+</main>

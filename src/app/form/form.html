@@ -1,0 +1,186 @@
+<div class="form-container">
+  <div class="statistics-header">
+    <div>
+      <p class="eyebrow">Informations</p>
+      <h2>Feel the form</h2>
+    </div>
+  </div>
+
+  <!-- Shipping Information Form -->
+  <form class="form-card" aria-labelledby="shipping-title" (ngSubmit)="submitForm('shipping')">
+    <div class="form-header">
+      <h3 id="shipping-title" class="form-title">Shipping information</h3>
+      <p class="form-subtitle">We ship within 2 working days</p>
+    </div>
+
+    <div class="form-group">
+      <label for="shipping-full-name" class="form-label">Full Name</label>
+      <input
+        id="shipping-full-name"
+        name="fullName"
+        type="text"
+        class="form-input"
+        placeholder="Value"
+        [(ngModel)]="formData().fullName"
+        (ngModelChange)="updateField('fullName', $event)"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="shipping-location" class="form-label">Location</label>
+      <select
+        id="shipping-location"
+        name="location"
+        class="form-input form-select"
+        [(ngModel)]="formData().location"
+        (ngModelChange)="updateField('location', $event)"
+      >
+        <option value="">Select location</option>
+        <option value="us">United States</option>
+        <option value="ca">Canada</option>
+        <option value="eu">Europe</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="shipping-delivery-note" class="form-label">Delivery note</label>
+      <textarea
+        id="shipping-delivery-note"
+        name="deliveryNote"
+        class="form-input form-textarea"
+        placeholder="Value"
+        [(ngModel)]="formData().deliveryNote"
+        (ngModelChange)="updateField('deliveryNote', $event)"
+      ></textarea>
+    </div>
+
+    <div class="form-checkbox">
+      <input
+        type="checkbox"
+        id="terms"
+        name="acceptTerms"
+        [(ngModel)]="formData().acceptTerms"
+        (ngModelChange)="updateField('acceptTerms', $event)"
+      />
+      <label for="terms" class="checkbox-label">
+        I accept the terms
+        <span class="checkbox-link">Read our T&amp;Cs</span>
+      </label>
+    </div>
+
+    <button type="submit" class="form-button">
+      Save shipping information
+    </button>
+  </form>
+
+  <!-- Contact Form -->
+  <form class="form-card" aria-labelledby="contact-title" (ngSubmit)="submitForm('contact')">
+    <div class="form-header">
+      <h3 id="contact-title" class="form-title">Contact</h3>
+    </div>
+    <div class="form-group">
+      <label for="contact-name" class="form-label">Name</label>
+      <input
+        id="contact-name"
+        name="name"
+        type="text"
+        class="form-input"
+        placeholder="Value"
+        [(ngModel)]="formData().name"
+        (ngModelChange)="updateField('name', $event)"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="contact-surname" class="form-label">Surname</label>
+      <input
+        id="contact-surname"
+        name="surname"
+        type="text"
+        class="form-input"
+        placeholder="Value"
+        [(ngModel)]="formData().surname"
+        (ngModelChange)="updateField('surname', $event)"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="contact-email" class="form-label">Email</label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        class="form-input"
+        placeholder="Value"
+        [(ngModel)]="formData().email"
+        (ngModelChange)="updateField('email', $event)"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="contact-message" class="form-label">Message</label>
+      <textarea
+        id="contact-message"
+        name="message"
+        class="form-input form-textarea"
+        placeholder="Value"
+        [(ngModel)]="formData().message"
+        (ngModelChange)="updateField('message', $event)"
+      ></textarea>
+    </div>
+
+    <button type="submit" class="form-button">
+      Submit
+    </button>
+  </form>
+
+  <!-- Registration Form -->
+  <form class="form-card" aria-labelledby="registration-title" (ngSubmit)="submitForm('register')">
+    <div class="form-header">
+      <h3 id="registration-title" class="form-title">Registration</h3>
+    </div>
+    <div class="form-group">
+      <label for="registration-email" class="form-label">Email</label>
+      <input
+        id="registration-email"
+        name="email"
+        type="email"
+        class="form-input"
+        placeholder="Value"
+        [(ngModel)]="formData().email"
+        (ngModelChange)="updateField('email', $event)"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="registration-password" class="form-label">Password</label>
+      <input
+        id="registration-password"
+        name="password"
+        type="password"
+        class="form-input"
+        placeholder="Value"
+        [(ngModel)]="formData().password"
+        (ngModelChange)="updateField('password', $event)"
+      />
+    </div>
+
+    <div class="form-checkbox">
+      <input
+        type="checkbox"
+        id="policy"
+        name="agreePolicy"
+        [(ngModel)]="formData().agreePolicy"
+        (ngModelChange)="updateField('agreePolicy', $event)"
+      />
+      <label for="policy" class="checkbox-label">
+        <span class="checkbox-label-title">Label</span>
+        <span class="checkbox-label-description">Description</span>
+      </label>
+    </div>
+
+    <button type="submit" class="form-button">
+      Register
+    </button>
+  </form>
+</div>

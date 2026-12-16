@@ -1,0 +1,312 @@
+:host {
+  display: block;
+}
+
+.login-page {
+  min-height: 100vh;
+  background: #f1f5f9;
+  color: #212b36;
+  font-family: 'Trebuchet MS', sans-serif;
+}
+
+.topbar {
+  height: 80px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 clamp(24px, 3.7vw, 72px);
+}
+
+.topbar-actions,
+.profile,
+.notification-button {
+  display: flex;
+  align-items: center;
+}
+
+.topbar-actions {
+  gap: 30px;
+}
+
+.notification-button {
+  position: relative;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.notification-button img {
+  width: 18px;
+  height: 18px;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d9485f;
+}
+
+.profile {
+  gap: 10px;
+}
+
+.profile-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.profile-copy strong {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.profile-copy span {
+  color: #637381;
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.profile-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.profile-chevron {
+  width: 20px;
+  height: 20px;
+}
+
+.login-content {
+  width: min(1125px, calc(100% - 48px));
+  margin: 50px auto 0;
+}
+
+.login-content h1 {
+  margin: 0 0 25px;
+  color: #1c2434;
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+.login-card {
+  min-height: 660px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  box-shadow: 0 8px 13px -3px #00000012;
+}
+
+.brand-panel,
+.form-panel {
+  box-sizing: border-box;
+}
+
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 76px 40px 30px;
+  border-right: 1px solid #e2e8f0;
+}
+
+.brand-logo {
+  width: 262px;
+  height: 67px;
+  object-fit: contain;
+}
+
+.brand-panel p {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.brand-illustration {
+  width: min(350px, 80%);
+  margin-top: 35px;
+}
+
+.form-panel {
+  padding: 76px 70px 35px;
+}
+
+.eyebrow,
+.form-panel label,
+.form-panel input,
+.account-link,
+.form-message {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+}
+
+.form-panel h2 {
+  margin: 0 0 26px;
+  color: #212b36;
+  font-size: 33px;
+  line-height: 45px;
+  font-weight: 700;
+}
+
+.form-panel label {
+  display: block;
+  margin: 0 0 6px;
+  color: #1c2434;
+  font-weight: 600;
+}
+
+.input-wrap {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 48px 0 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: 0;
+  background: #fff;
+  font: inherit;
+}
+
+.input-wrap:first-of-type input {
+  border-color: #3c50e0;
+}
+
+.input-wrap input:focus {
+  border-color: #3056d3;
+  box-shadow: 0 0 0 3px #3056d326;
+}
+
+.input-wrap.input-error input {
+  border-color: #d9485f;
+}
+
+.input-wrap input::placeholder {
+  color: #64748b;
+  opacity: 0.5;
+}
+
+.input-wrap img {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  opacity: 0.55;
+}
+
+.submit-button {
+  width: 100%;
+  height: 56px;
+  margin-top: 17px;
+  border: 0;
+  border-radius: 8px;
+  background: #3056d3;
+  color: #fff;
+  font: 500 14px/24px 'Trebuchet MS', sans-serif;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.submit-button:hover {
+  background: #2546b5;
+}
+
+.submit-button:active {
+  transform: translateY(1px);
+}
+
+.form-message {
+  min-height: 24px;
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+.account-link {
+  margin: 80px 0 0;
+  text-align: center;
+}
+
+.account-link a {
+  color: #3056d3;
+  text-decoration: none;
+}
+
+.account-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    height: 68px;
+  }
+
+  .profile-copy {
+    display: none;
+  }
+
+  .login-content {
+    width: min(100% - 32px, 560px);
+    margin-top: 32px;
+  }
+
+  .login-content h1 {
+    margin-bottom: 18px;
+  }
+
+  .login-card {
+    display: block;
+    min-height: auto;
+  }
+
+  .brand-panel {
+    min-height: 300px;
+    padding: 36px 24px 24px;
+    border-right: 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .brand-logo {
+    width: min(262px, 80%);
+  }
+
+  .brand-illustration {
+    width: min(250px, 70%);
+    margin-top: 22px;
+  }
+
+  .form-panel {
+    padding: 36px 24px 32px;
+  }
+
+  .account-link {
+    margin-top: 48px;
+  }
+}

@@ -1,0 +1,21 @@
+<section class="numbers" aria-labelledby="numbers-title">
+  <div class="numbers__intro">
+    <span class="numbers__eyebrow"><i></i> Our impact</span>
+    <h2 id="numbers-title">Numbers That Reflect<br />Our Journey</h2>
+    <div class="numbers__story">
+      <img
+        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=500&q=85"
+        alt="Modern collaborative office"
+      />
+      <p>Our success is determined by the significant value we consistently deliver to our clients, ensuring their needs are met and their expectations exceeded.</p>
+    </div>
+  </div>
+
+  <div class="numbers__grid">
+    <article *ngFor="let metric of metrics" [class]="'metric metric--' + metric.tone">
+      <strong>{{ metric.value }}</strong>
+      <div class="metric__rule"></div>
+      <span>{{ metric.label }}</span>
+    </article>
+  </div>
+</section>

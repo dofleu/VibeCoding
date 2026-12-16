@@ -1,0 +1,404 @@
+<div class="academy-page" id="top" (keydown.escape)="closeMenu(true)">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-logo" routerLink="/" aria-label="OAIO, accueil" (click)="closeMenu()">
+        <img src="assets/academie/oaio-logo.svg" alt="" />
+      </a>
+
+      <button
+        #menuButton
+        class="menu-toggle"
+        type="button"
+        aria-controls="academy-navigation"
+        [attr.aria-expanded]="menuOpen"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ menuOpen ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
+      </button>
+
+      <nav
+        class="primary-navigation"
+        id="academy-navigation"
+        aria-label="Navigation principale"
+        [class.primary-navigation--open]="menuOpen"
+      >
+        <a routerLink="/agence" (click)="closeMenu()">Agence</a>
+        <a routerLink="/oiaomcp" (click)="closeMenu()">IA &amp; Agents</a>
+        <a class="is-current" routerLink="/academie" aria-current="page" (click)="closeMenu()">
+          Académie
+        </a>
+        <a routerLink="/actualites" (click)="closeMenu()">Actualités</a>
+        <span class="navigation-unavailable">Nous rejoindre</span>
+        <a class="navigation-contact" href="mailto:contact@oaio.com" (click)="closeMenu()">
+          Contact
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content content-width">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow"><span aria-hidden="true"></span>OAIO Académie / terrain réel</p>
+          <h1 id="hero-title">
+            Passer de l’IA théorique<br />
+            <span>à l’IA pratiquée.</span>
+          </h1>
+          <p class="hero__description">
+            OAIO Académie aide les équipes à comprendre, tester et intégrer l’IA dans leurs usages
+            quotidiens. Pas une formation théorique.
+          </p>
+          <div class="hero__actions">
+            <a
+              class="button button--primary"
+              href="/academie#parcours-ia"
+              (click)="scrollToAiFromTypes($event)"
+            >
+              Explorer les formations <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button--quiet" href="mailto:contact@oaio.com?subject=Former%20mon%20%C3%A9quipe">
+              Former mon équipe
+            </a>
+          </div>
+          <div class="hero__metrics" aria-label="Format pédagogique">
+            <p><strong>30%</strong><span>théorie utile</span></p>
+            <p><strong>70%</strong><span>ateliers pratiques</span></p>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__visual-frame">
+            <img
+              src="assets/academie/certification-image.jpg"
+              alt="Une équipe échange autour d’un atelier de formation"
+            />
+            <div class="hero__visual-label">
+              <span aria-hidden="true"></span>
+              Apprendre en faisant
+            </div>
+          </div>
+          <div class="hero__visual-card">
+            <span>FORMAT OAIO</span>
+            <strong>Des cas réels.<br />Des réflexes durables.</strong>
+            <a href="#parcours-ia">Découvrir la méthode <span aria-hidden="true">→</span></a>
+          </div>
+          <span class="hero__visual-index" aria-hidden="true">01 / 03</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist certification-section" aria-labelledby="certifications-title">
+      <div class="content-width certification-layout">
+        <div class="certification-copy">
+          <p class="eyebrow reveal">Un cadre qui rassure</p>
+          <h2 class="section-title reveal" id="certifications-title">
+            Nos certifications,<br />
+            <span>professionnelles</span>
+          </h2>
+
+          <div class="certification-cards">
+            <article class="certification-card reveal">
+              <div class="certification-card__topline">
+                <span>Conformité pédagogique</span>
+                <img src="assets/academie/qualiopi-mark.png" alt="" aria-hidden="true" />
+              </div>
+              <h3>Certification Qualiopi</h3>
+              <p>
+                OAIO Académie est certifiée Qualiopi. Cette certification garantit un cadre de
+                formation structuré, suivi et conforme aux exigences qualité attendues pour
+                accompagner les équipes dans de bonnes conditions.
+              </p>
+              <a href="https://www.infotel.com" target="_blank" rel="noopener noreferrer">
+                Lire sur Infotel.com <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <article class="certification-card reveal">
+              <div class="certification-card__topline">
+                <span>Conformité pédagogique</span>
+                <img src="assets/academie/scrum-safe-mark.svg" alt="" aria-hidden="true" />
+              </div>
+              <h3>Certifications Scrum.org et SAFe</h3>
+              <p>
+                Nos formations agiles intègrent la préparation aux certifications Scrum.org (PSM I,
+                PSPO I) et SAFe 6.0 (Leading SAFe, POPM, SSM). Les parcours couvrent les fondamentaux
+                Scrum, les rôles clés et l’agilité à l’échelle.
+              </p>
+              <a href="https://www.infotel.com" target="_blank" rel="noopener noreferrer">
+                Lire sur Infotel.com <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <div class="certification-visual reveal">
+          <img src="assets/academie/digital-universe.png" alt="" />
+          <div class="certification-visual__caption">
+            <span>Apprendre</span>
+            <span aria-hidden="true">/</span>
+            <span>Tester</span>
+            <span aria-hidden="true">/</span>
+            <span>Transmettre</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white approach-section" aria-labelledby="approach-title">
+      <div class="content-width">
+        <p class="eyebrow reveal">Notre approche pédagogique</p>
+        <h2 class="section-title reveal" id="approach-title">L’excellence opérationnelle par l’IA</h2>
+        <p class="section-intro reveal">
+          L’Académie OAIO : des formations certifiées Qualiopi, 100 % opérationnelles et adaptées à
+          vos enjeux. Ancrées dans le quotidien de nos consultants désormais assistés par l’IA, nos
+          formations sur mesure développent les compétences clés de vos équipes.
+        </p>
+
+        <div class="principle-grid">
+          @for (principle of principles; track principle.number) {
+            <article class="principle-card reveal">
+              <span class="card-number">{{ principle.number }}</span>
+              <h3>{{ principle.title }}</h3>
+              <p>{{ principle.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <div class="training-image" aria-hidden="true">
+      <img src="assets/academie/training-image.png" alt="" />
+      <div class="training-image__caption">
+        <span>Le terrain comme point de départ</span>
+        <span aria-hidden="true">—</span>
+        <span>La pratique comme accélérateur</span>
+      </div>
+    </div>
+
+    <section class="training-types" id="formations" aria-labelledby="training-types-title">
+      <div class="content-width training-types__layout">
+        <div class="training-types__heading reveal">
+          <h2 id="training-types-title">
+            <span>2 types de formations</span><br />
+            Construire un parcours adapté à vos équipes.
+          </h2>
+        </div>
+
+        <article class="training-type-card reveal">
+          <div class="training-type-card__title">
+            <img src="assets/academie/ai-icon.svg" alt="" aria-hidden="true" />
+            <h3>IA</h3>
+          </div>
+          <p>
+            Des formations pour augmenter la performance de vos équipes sur toute la chaîne de
+            delivery d’un projet ou produit : identifier les bons cas d’usage, utiliser les bons
+            outils et passer de l’expérimentation à l’usage concret.
+          </p>
+          <ul class="tags" aria-label="Sujets abordés">
+            <li>LLM</li>
+            <li>Prompt</li>
+            <li>Copilot</li>
+          </ul>
+          <a
+            class="button button--dark"
+            href="/academie#parcours-ia"
+            (click)="scrollToAiFromTypes($event)"
+          >
+            Parcours IA
+          </a>
+        </article>
+
+        <article class="training-type-card reveal">
+          <div class="training-type-card__title">
+            <img src="assets/academie/agile-icon.svg" alt="" aria-hidden="true" />
+            <h3>Agile</h3>
+          </div>
+          <p>
+            Des formations pour mieux structurer les projets, fluidifier la collaboration et rendre
+            les équipes plus autonomes : Scrum, Product Owner, SAFe, des formats concrets, orientés
+            terrain.
+          </p>
+          <ul class="tags" aria-label="Sujets abordés">
+            <li>Scrum</li>
+            <li>SAFe</li>
+            <li>Kanban</li>
+          </ul>
+          <a
+            class="button button--dark"
+            href="/academie#agile-course-01"
+            (click)="scrollToAgileFromTypes($event)"
+          >
+            Parcours Agile
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="agile-section" id="parcours-agile" aria-labelledby="agile-title">
+      <div class="content-width">
+        <p class="eyebrow reveal">Nos parcours Agile</p>
+        <h2 class="section-title reveal" id="agile-title">
+          Faire évoluer les pratiques<br />
+          <span>Agile à l’ère de l’IA.</span>
+        </h2>
+        <p class="section-intro reveal">
+          Des fondamentaux Agile aux parcours SAFe : 100 % présentiel ou 100 % distance,
+          10 participants maximum, en français.
+        </p>
+
+        <div
+          class="agile-carousel"
+          id="agile-carousel"
+          #agileTrack
+          role="region"
+          tabindex="0"
+          aria-label="Parcours de formation Agile, faites défiler pour parcourir les six formations"
+        >
+          @for (course of agileCourses; track course.number) {
+            <article
+              #agileCard
+              class="agile-course reveal"
+              [id]="'agile-course-' + course.number"
+              [attr.aria-labelledby]="'agile-course-title-' + course.number"
+            >
+              <span class="card-number">{{ course.number }}</span>
+              <h3 [id]="'agile-course-title-' + course.number">{{ course.title }}</h3>
+              <p class="agile-course__details">{{ course.details }}</p>
+              <p class="agile-course__description">{{ course.description }}</p>
+              <ul>
+                @for (topic of course.topics; track topic) {
+                  <li>{{ topic }}</li>
+                }
+              </ul>
+            </article>
+          }
+        </div>
+
+        <div class="carousel-controls" aria-label="Navigation des parcours Agile">
+          <button
+            class="carousel-control"
+            type="button"
+            aria-label="Afficher les premiers parcours Agile"
+            aria-controls="agile-carousel"
+            (click)="scrollToAgileCourse(0)"
+          >
+            <img src="assets/academie/arrow-icon.svg" alt="" aria-hidden="true" />
+          </button>
+          <button
+            class="carousel-control carousel-control--forward"
+            type="button"
+            aria-label="Afficher les parcours Agile suivants"
+            aria-controls="agile-carousel"
+            (click)="scrollToAgileCourse(3)"
+          >
+            <img src="assets/academie/arrow-icon.svg" alt="" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      #aiSection
+      class="section section--white ai-section"
+      id="parcours-ia"
+      aria-labelledby="ai-title"
+    >
+      <div class="content-width">
+        <p class="eyebrow reveal">Nos parcours IA</p>
+        <h2 class="section-title reveal" id="ai-title">
+          Faire de l’IA<br />
+          <span>une compétence métier.</span>
+        </h2>
+        <p class="section-intro reveal">
+          Des modules pour comprendre l’IA, l’intégrer dans les pratiques professionnelles et faire
+          évoluer les métiers du développement et de la Business Analysis.
+        </p>
+
+        <div class="ai-course-grid">
+          @for (course of aiCourses; track course.number) {
+            <article class="ai-course reveal">
+              <span class="card-number">{{ course.number }}</span>
+              <h3>{{ course.title }}</h3>
+              <p class="ai-course__description">{{ course.description }}</p>
+              <ul class="course-facts">
+                <li><strong>Durée :</strong> {{ course.duration }}</li>
+                <li><strong>Public :</strong> {{ course.audience }}</li>
+                <li><strong>Prérequis :</strong> {{ course.prerequisites }}</li>
+              </ul>
+              <a class="course-link" [href]="courseContactLink(course.title)">
+                En savoir plus <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          }
+        </div>
+
+        <p class="coming-soon reveal">
+          <strong>À venir :</strong> De nouvelles formations IA sont en cours d’actualisation et
+          viendront prochainement enrichir ce parcours.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--mist academy-summary" aria-labelledby="academy-summary-title">
+      <div class="content-width">
+        <p class="eyebrow reveal">OAIO Académie</p>
+        <h2 class="section-title reveal" id="academy-summary-title">
+          Apprendre, pratiquer,<br />
+          <span>faire évoluer les façons<br class="desktop-break" /> de travailler.</span>
+        </h2>
+        <div class="summary-copy reveal">
+          <p>
+            L’Académie propose des parcours qui combinent acculturation, montée en compétence métier,
+            pratiques Agile et expertises IT. L’objectif : rendre les équipes plus autonomes face aux
+            transformations technologiques et organisationnelles.
+          </p>
+          <p>
+            Notre méthode : 30 % d’apports théoriques pour poser les bases, et 70 % d’ateliers
+            pratiques pour passer directement à l’action.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <a class="footer-logo" routerLink="/" aria-label="OAIO, retour à l’accueil">
+          <img src="assets/agence/footer-logo.svg" alt="" />
+        </a>
+        <p>
+          Une équipe augmentée, qui associe conseil, IA<br class="desktop-break" />
+          et expérience digitale pour transformer les ambitions<br class="desktop-break" />
+          en usages concrets, adoptés et mesurables.
+        </p>
+      </div>
+
+      <div class="site-footer__links">
+        <div>
+          <h2>Navigation</h2>
+          <a routerLink="/agence">Agence</a>
+          <a routerLink="/oiaomcp">Agentic</a>
+          <a routerLink="/academie" aria-current="page">Académie</a>
+          <span class="navigation-unavailable">Nous rejoindre</span>
+          <a href="mailto:contact@oaio.com">Contact</a>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href="mailto:contact@oaio.com">contact@oaio.com</a>
+          <a href="tel:+33155621920">01 55 62 19 20</a>
+          <p>13 Rue Madeleine Michelis,<br />92205 Neuilly-sur-Seine, France</p>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>© 2026 OAIO. AN INFOTEL GROUP COMPANY.</span>
+      <span>Politique de confidentialité</span>
+      <span>Mentions légales</span>
+      <span>Accessibilité : Non conforme</span>
+      <span>Gestion des cookies</span>
+    </div>
+  </footer>
+</div>

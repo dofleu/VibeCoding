@@ -1,0 +1,222 @@
+.herobloc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 590px;
+  padding: 4rem 5rem 4.5rem;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.herobloc-overlay {
+  position: absolute;
+  width: 36%;
+  height: 70%;
+  right: 0;
+  bottom: 0;
+  background: #edf7ff;
+  z-index: 0;
+}
+
+.herobloc-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.85fr);
+  align-items: center;
+  gap: 4rem;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  font-family: 'Roboto', sans-serif;
+}
+
+.herobloc-copy {
+  padding: 1rem 0;
+}
+
+.herobloc-eyebrow {
+  margin: 0 0 1.25rem;
+  color: #2563eb;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.herobloc-title {
+  max-width: 620px;
+  margin: 0 0 1.5rem;
+  color: #20262d;
+  font-size: clamp(3rem, 5vw, 4.7rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.herobloc-subtitle {
+  max-width: 490px;
+  margin: 0 0 2rem;
+  color: #111827;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.herobloc-cta {
+  display: inline-block;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.herobloc-cta:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.herobloc-trust {
+  margin-top: 6rem;
+}
+
+.herobloc-trust p {
+  margin: 0 0 1rem;
+  color: #6b7280;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.herobloc-logos {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+  color: #172554;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.herobloc-logos span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.logo-mark {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.5rem;
+  transform: rotate(25deg);
+}
+
+.logo-mark--pink { background: #f472b6; }
+.logo-mark--blue { background: #0e7490; border-radius: 50%; }
+.logo-mark--indigo { background: #2563eb; clip-path: polygon(0 50%, 35% 0, 100% 0, 65% 50%, 100% 50%, 65% 100%, 0 100%, 35% 50%); }
+
+.herobloc-visual {
+  position: relative;
+  min-height: 420px;
+}
+
+.herobloc-portrait {
+  width: min(100%, 340px);
+  height: 455px;
+  margin-left: auto;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #dce8e7, #b9c9c8 55%, #e9d0b3);
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
+}
+
+.herobloc-quote {
+  position: absolute;
+  right: 4rem;
+  bottom: -1rem;
+  width: min(100%, 330px);
+  padding: 1.5rem 1.75rem;
+  border-radius: 1rem;
+  background: #090b19;
+  color: #ffffff;
+  box-shadow: 0 20px 35px rgba(9, 11, 25, 0.22);
+  box-sizing: border-box;
+}
+
+.quote-mark {
+  position: absolute;
+  top: -1rem;
+  left: -1rem;
+  color: #2563eb;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.herobloc-quote p {
+  margin: 0 0 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.herobloc-quote strong,
+.herobloc-quote small {
+  display: block;
+}
+
+.herobloc-quote strong { font-size: 0.85rem; }
+.herobloc-quote small { margin-top: 0.25rem; color: #9ca3af; font-size: 0.7rem; }
+
+@media (max-width: 900px) {
+  .herobloc {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .herobloc-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .herobloc-trust { margin-top: 3rem; }
+
+  .herobloc-visual {
+    width: min(100%, 480px);
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .herobloc {
+    min-height: 0;
+    padding: 2.5rem 1.25rem 3.5rem;
+  }
+
+  .herobloc-title {
+    font-size: clamp(2.4rem, 11vw, 3.5rem);
+  }
+
+  .herobloc-subtitle {
+    font-size: 1rem;
+  }
+
+  .herobloc-visual {
+    min-height: 360px;
+  }
+
+  .herobloc-portrait {
+    height: 390px;
+  }
+
+  .herobloc-quote {
+    right: 0;
+    width: min(90%, 330px);
+  }
+}

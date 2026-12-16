@@ -1,0 +1,38 @@
+<section
+  class="herobloc"
+  [style.background-color]="backgroundColor"
+>
+  <div class="herobloc-overlay"></div>
+  <div class="herobloc-content">
+    <div class="herobloc-copy">
+      <p class="herobloc-eyebrow">Customer experience platform</p>
+      <h1 class="herobloc-title">{{ title }}</h1>
+      <p class="herobloc-subtitle">{{ subtitle }}</p>
+      <a [href]="ctaLink" class="herobloc-cta">{{ ctaText }}</a>
+
+      <div class="herobloc-trust">
+        <p>Trusted and loved by 100+ tech-first teams</p>
+        <div class="herobloc-logos" aria-label="Customer logos">
+          <span><b class="logo-mark logo-mark--pink"></b>Tinygone</span>
+          <span><b class="logo-mark logo-mark--blue"></b>Ridoria</span>
+          <span><b class="logo-mark logo-mark--indigo"></b>Incanto.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="herobloc-visual">
+      <div
+        class="herobloc-portrait"
+        [style.backgroundImage]="backgroundImage ? 'url(' + backgroundImage + ')' : 'none'"
+        role="img"
+        aria-label="Portrait"
+      ></div>
+      <div class="herobloc-quote">
+        <span class="quote-mark">“</span>
+        <p>You made it so simple. Our new site is so much faster and easier to work with than my old site.</p>
+        <strong>Ralph Edwards</strong>
+        <small>CEO - Brain360</small>
+      </div>
+    </div>
+  </div>
+</section>

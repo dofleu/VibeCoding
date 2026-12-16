@@ -1,0 +1,67 @@
+<section class="leads" aria-label="Leads table">
+  <header class="leads__header">
+    <div>
+      <p class="leads__eyebrow">Pipeline overview</p>
+      <h2>Leads</h2>
+      <button class="date-filter" type="button">Last 7 days <span>⌄</span></button>
+    </div>
+    <div class="leads__actions">
+      <button class="button button--primary" type="button"><span aria-hidden="true">+</span> New lead</button>
+      <button class="icon-button" type="button" aria-label="More lead options">•••</button>
+    </div>
+  </header>
+
+  <div class="summary-grid">
+    <article class="summary-card" *ngFor="let item of summary">
+      <span>{{ item.label }}</span>
+      <strong>{{ item.value }}</strong>
+      <small *ngIf="item.change" [class]="'change change--' + item.tone">{{ item.change }} ↗</small>
+    </article>
+  </div>
+
+  <div class="toolbar">
+    <div class="view-tabs" role="tablist" aria-label="Lead views">
+      <button *ngFor="let view of ['List', 'Board', 'Pipeline']" type="button" [class.active]="activeView === view" (click)="activeView = view">
+        <span aria-hidden="true">{{ view === 'List' ? '☷' : view === 'Board' ? '▦' : '⇆' }}</span>{{ view }}
+      </button>
+    </div>
+    <div class="toolbar__controls">
+      <button class="group-toggle" type="button" [class.active]="groupBy" (click)="toggleGroup()"><span class="switch" aria-hidden="true"></span>Group</button>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" [(ngModel)]="searchTerm" placeholder="Search..." aria-label="Search leads" />
+        <span aria-hidden="true">☷</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="check-column"><input type="checkbox" (change)="toggleAll($event)" aria-label="Select all leads" /></th>
+          <th>Lead</th>
+          <th>Source</th>
+          <th>Status</th>
+          <th>Size</th>
+          <th>Interest</th>
+          <th>Probability</th>
+          <th>Last action <span aria-hidden="true">↓</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let lead of filteredLeads">
+          <td class="check-column"><input type="checkbox" [(ngModel)]="lead.selected" [attr.aria-label]="'Select ' + lead.name" /></td>
+          <td class="lead-cell"><strong>{{ lead.name }}</strong><small>{{ lead.email }}</small></td>
+          <td><span class="source-tag">{{ lead.source }}</span></td>
+          <td><span [class]="'status status--' + lead.status.toLowerCase().replace('-', '')">{{ lead.status }}</span></td>
+          <td class="amount">{{ lead.size }}</td>
+          <td><span [class]="'interest interest--' + lead.interest.toLowerCase()"><i></i>{{ lead.interest }}</span></td>
+          <td><span [class]="'trend trend--' + lead.trend" aria-hidden="true">〰〰</span></td>
+          <td><span *ngIf="lead.lastAction !== 'Engage'">{{ lead.lastAction }}</span><button *ngIf="lead.lastAction === 'Engage'" class="engage-button" type="button">Engage <span>•••</span></button></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="empty-state" *ngIf="filteredLeads.length === 0">No leads match your search.</p>
+  </div>
+</section>

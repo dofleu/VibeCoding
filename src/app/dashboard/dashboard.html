@@ -1,0 +1,235 @@
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="brand" aria-label="Infotel Augmented Solutions">
+      <span class="brand-mark">Ia</span>
+      <span class="brand-name">infotel augmented<br /><strong>solutions</strong></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item nav-item--active" href="#dashboard" aria-current="page"><span class="nav-icon">▦</span>Dashboard</a>
+      <a class="nav-item" href="#projects"><span class="nav-icon">□</span>Projects</a>
+      <a class="nav-item" href="#credits"><span class="nav-icon">▤</span>Credits</a>
+      <a class="nav-item" href="#storage"><span class="nav-icon">◎</span>Storage</a>
+      <button class="nav-item nav-item--button" type="button"><span class="nav-icon">⇥</span>Logout</button>
+      <div class="nav-divider"></div>
+      <div class="reports-heading"><span><span class="nav-icon">▤</span>Reports</span><span aria-hidden="true">⌃</span></div>
+      <a class="sub-nav-item" href="#credit-reports"><span class="nav-icon">▧</span>Credit reports <b>45</b></a>
+      <a class="sub-nav-item" href="#storage-logs"><span class="nav-icon">◎</span>Storage Logs <b class="sub-nav-item--green">78</b></a>
+      <p class="version">Version : 5.1</p>
+    </nav>
+    <section class="upgrade-card" aria-label="Upgrade plan">
+      <span class="upgrade-icon" aria-hidden="true">➤</span>
+      <p>Get unlimited access and<br />10% off on your first<br />purchase</p>
+      <button type="button">Upgrade plan to Enterprise</button>
+    </section>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" placeholder="Type to search..." [value]="searchTerm" (input)="searchTerm = $any($event.target).value" />
+      </label>
+      <div class="topbar-actions">
+        <button class="notification-button" type="button" aria-label="Notifications"><span aria-hidden="true">♧</span><i></i></button>
+        <div class="profile"><div class="profile-copy"><strong>Eric DUPONT</strong><span>Product owner<br />INFOTEL TEAM</span></div><button class="profile-chevron" type="button" aria-label="Open profile menu">⌄</button><div class="profile-avatar" aria-hidden="true">ED</div></div>
+      </div>
+    </header>
+
+    <main class="dashboard" aria-labelledby="dashboard-title">
+  <section class="welcome-banner" aria-label="Welcome summary">
+    <div class="welcome-mark" aria-hidden="true">✧</div>
+    <div class="welcome-copy">
+      <h1 id="dashboard-title">Welcome back <strong>E.Dupont</strong>,</h1>
+      <p>Ready to tackle your pain points again?</p>
+    </div>
+    <div class="welcome-status">
+      <p><span class="status-dot" aria-hidden="true"></span>23 actives projects <span class="status-divider" aria-hidden="true"></span></p>
+      <span class="attention-badge">2 requires attention</span>
+    </div>
+  </section>
+
+  <section class="projects-created" aria-labelledby="projects-created-title">
+    <div class="projects-created__header">
+      <h2 id="projects-created-title">Projects created</h2>
+      <p>Total projects slot from your package</p>
+    </div>
+
+    <div class="projects-created__toolbar">
+      <label class="projects-search" aria-label="Search project by name or application">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" placeholder="Search by name, application" />
+        <span class="shortcut">⌘ K</span>
+      </label>
+      <button type="button" class="toolbar-select">All statuses <span aria-hidden="true">⌄</span></button>
+      <button type="button" class="dark-button projects-create-button">Create a project <span aria-hidden="true">+</span></button>
+    </div>
+
+    <div class="project-summary-grid">
+      @for (stat of projectSummary; track stat.label) {
+        <article class="project-summary-card project-summary-card--{{ stat.tone }}">
+          <strong>{{ stat.value }}</strong>
+          <span>{{ stat.label }}</span>
+          <i aria-hidden="true">⌄</i>
+        </article>
+      }
+    </div>
+
+    <div class="project-list-head">
+      <div class="project-list-count"><strong>18 projects</strong> <span>Indexed</span></div>
+      <div class="project-list-options">Mis à jour automatiquement</div>
+    </div>
+
+    <div class="project-table-wrap">
+      <div class="project-table-head">
+        <span>Project</span>
+        <span>Import</span>
+        <span>Update</span>
+        <span>Progress</span>
+        <span>Analysis results</span>
+        <span>Actions</span>
+      </div>
+
+      @for (project of projectRows; track project.id + $index) {
+        <article class="project-row">
+          <div class="project-cell project-title">
+            <div class="project-icon project-icon--{{ project.kind }}" aria-hidden="true">▣</div>
+            <div class="project-meta">
+              <h3>{{ project.id }}</h3>
+              <div class="project-badges">
+                <span class="label-chip label-chip--{{ project.kind }}">{{ project.status }}</span>
+                <span class="label-chip label-chip--muted">{{ project.state }}</span>
+              </div>
+            </div>
+            <div class="project-description">
+              <strong>{{ project.name }}</strong>
+              <p>{{ project.details }}</p>
+            </div>
+          </div>
+
+          <div class="project-cell"><span class="cell-label">Import</span><span class="file-pill">{{ project.fileName }}</span></div>
+          <div class="project-cell"><span class="cell-label">Update</span><span class="update-date">Created on<br />{{ project.created }}</span></div>
+          <div class="project-cell"><span class="cell-label">Progress</span><div class="progress-compact"><span [style.width.%]="project.progress"></span></div><small>{{ project.progress }}%</small></div>
+          <div class="project-cell project-actions-cell"><span class="cell-label">Actions</span><div class="project-actions"><button type="button" class="mini-button">Open Scribe documentation <span aria-hidden="true">→</span></button><button type="button" class="mini-button">Open RML application <span aria-hidden="true">→</span></button></div></div>
+        </article>
+      }
+    </div>
+
+    <div class="project-table-footer">Affichée de 1 à 3 sur 4</div>
+  </section>
+
+  <section class="quick-actions" aria-label="Project actions">
+    <article class="action-card">
+      <div class="action-icon action-icon--project" aria-hidden="true">✥</div>
+      <div class="action-copy">
+        <h2>Continue Last Project</h2>
+        <p>Cblt_Scribe_030926 <span class="active-badge"><span></span>Active</span></p>
+      </div>
+      <button type="button" class="dark-button">Continue <span aria-hidden="true">›</span></button>
+    </article>
+    <article class="action-card">
+      <div class="action-icon action-icon--create" aria-hidden="true">●</div>
+      <div class="action-copy">
+        <h2>Create project</h2>
+        <p>Cblt_Scribe_030926 <span class="active-badge"><span></span>Active</span></p>
+      </div>
+      <button type="button" class="dark-button">Create <span aria-hidden="true">+</span></button>
+    </article>
+  </section>
+
+  <section class="content-grid">
+    <article class="panel active-work">
+      <header class="panel-header">
+        <h2>Active Work</h2>
+        <div class="panel-tools"><span>Awaiting actions</span><span class="tool-avatar">♡</span><span class="tool-avatar">↗</span><span class="scribe-badge">Scribe</span></div>
+      </header>
+      <div class="active-work-body">
+        <h3><span aria-hidden="true">ϟ</span> Project : <strong>Cobol_Scribe_test_050926</strong></h3>
+        <div class="progress-label"><span>Processing progress</span><strong>71%</strong></div>
+        <div class="progress-track"><span style="width: 71%"></span></div>
+        <button type="button" class="dark-button open-button">Open <span aria-hidden="true">›</span></button>
+      </div>
+      <footer class="panel-footer"><span>3 actions</span><span>Page 1 of 1 <b>• Network synchronized</b></span></footer>
+    </article>
+
+    <article class="panel results-panel">
+      <header class="panel-header results-header">
+        <div><h2>Recent results</h2><p>Overview of generated quotes, statuses, and totals, etc</p></div>
+        <div class="header-actions">
+          <button type="button" class="outline-button" (click)="exportCsv()">Export CSV</button>
+          <button type="button" class="outline-button" [attr.aria-expanded]="filterOpen" (click)="toggleFilter()">Filter <span aria-hidden="true">⌄</span></button>
+          @if (filterOpen) { <span class="filter-menu" role="status">All results</span> }
+        </div>
+      </header>
+      <div class="results-table-wrap">
+        <table>
+          <thead><tr><th>Description</th><th>Date</th><th>Project</th><th>Description</th><th>Credits</th></tr></thead>
+          <tbody>
+            @for (row of results; track row.project + $index) {
+              <tr><td><span class="check-mark" aria-hidden="true">✓</span>{{ row.description }}</td><td>{{ row.date }}</td><td><span class="project-badge">{{ row.project }}</span></td><td>{{ row.details }}</td><td class="negative-credit">{{ row.credits }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <footer class="panel-footer"><span>3 actions</span><span>Page 1 of 1 <b>• Network synchronized</b></span></footer>
+    </article>
+  </section>
+
+  <section class="panel usage-panel">
+    <header class="panel-header"><h2>Usage</h2><div class="panel-tools"><span>Awaiting actions</span><span class="tool-avatar">♡</span><span class="tool-avatar">↗</span><span class="scribe-badge">Scribe</span></div></header>
+    <div class="usage-grid">
+      @for (card of usage; track card.label) {
+        <article class="usage-card">
+          <div class="usage-card-header"><div class="usage-icon" [class]="'usage-icon usage-icon--' + card.tone"><span aria-hidden="true">{{ card.icon }}</span></div><span class="usage-label">{{ card.label }}</span><span class="usage-badge" [class]="'usage-badge usage-badge--' + card.tone">{{ card.badge }}</span></div>
+          <div class="usage-value">{{ card.value }} <small>{{ card.unit }}</small></div>
+          <div class="usage-progress"><span [style.width.%]="card.progress"></span></div>
+          <div class="usage-note"><span>{{ card.note }}</span><strong>{{ card.status }}</strong></div>
+        </article>
+      }
+    </div>
+    <footer class="panel-footer"><span>3 actions</span><span>Page 1 of 1 <b>• Network synchronized</b></span></footer>
+  </section>
+  @if (exported) { <p class="sr-status" role="status">CSV export downloaded.</p> }
+
+    <section class="billing-page" aria-labelledby="billing-title">
+      <div class="billing-heading"><h2 id="billing-title">Credits &amp; Billing</h2><span>Credits&nbsp; / &nbsp;Credits &amp; Billing</span></div>
+
+      <article class="billing-summary billing-summary--package">
+        <div class="billing-summary-copy"><h3>Current package</h3><b class="package-tag">BASIC</b><p>Expires on 17 Sep 2026 <span class="billing-active"><i></i>Active</span></p></div>
+        <div class="package-metrics"><div><strong>3</strong><span>Max Projects</span></div><div><strong>1,000</strong><span>Credits</span></div><div><strong>1 GB</strong><span>Storage</span></div></div>
+        <button class="dark-button" type="button">Upgrade plan <span aria-hidden="true">+</span></button>
+      </article>
+      <article class="billing-summary">
+        <div class="billing-summary-copy"><h3>Current Credit Balance</h3><p>Expires on 17 Sep 2026</p></div>
+        <div class="package-metrics"><div><strong>1,000</strong><span>Credits</span></div></div>
+        <button class="dark-button" type="button">Buy more Credits <span aria-hidden="true">+</span></button>
+      </article>
+
+      <div class="billing-stat-grid">
+        @for (stat of [{ label: 'Available (purchase)', value: '1,000', badge: '100%', note: 'Eqv. 150.00 €', status: 'Active' }, { label: 'Used cycle (spent)', value: '0', badge: '0.0%', note: 'Limit: Unlimited', status: 'Ready' }, { label: 'Expired', value: '0', badge: '0.0%', note: 'Rollover: Yes', status: 'Zero Loss' }, { label: 'Total granted', value: '1,000', badge: '100%', note: 'Tier 1 Seed', status: '2026' }]; track stat.label) {
+          <article class="billing-stat"><div class="billing-stat-top"><span>{{ stat.label }}</span><b>{{ stat.badge }}</b></div><strong>{{ stat.value }} <small>CR</small></strong><div class="billing-stat-bar"><i></i></div><footer><span>{{ stat.note }}</span><em>{{ stat.status }}</em></footer></article>
+        }
+      </div>
+
+      <article class="billing-table panel">
+        <header class="billing-table-header"><div><h3>Credit usage history</h3><p>Cryptographically signed logs of compute and reserve debits.</p></div><div class="billing-actions"><span class="vault-badge"><i></i>Vault: 1,000 Credits Active</span><button type="button" class="outline-button" (click)="exportCsv()">Export CSV</button><button type="button" class="outline-button">Filter By Service⌄</button></div></header>
+        <div class="table-scroll"><table><thead><tr><th>Date</th><th>Transaction type</th><th>Description</th><th>Credits</th></tr></thead><tbody><tr><td>2026-03-29 · 08:42</td><td><span class="table-pill table-pill--green">Spent</span></td><td>Step execution: Analyse (project: Test_project_scribe)</td><td class="negative-credit">-100</td></tr><tr><td>2026-03-29 · 08:30</td><td><span class="table-pill">Free</span></td><td>Upgraded to enterprise account for 10</td><td class="negative-credit">-10</td></tr><tr><td>2026-03-28 · 22:15</td><td><span class="table-pill">Free</span></td><td>Free package initial credits</td><td class="positive-credit">+1,000</td></tr></tbody></table></div>
+        <footer class="panel-footer"><span>3 transactions</span><span>Page 1 of 1 <b>• Network synchronized</b></span></footer>
+      </article>
+      <article class="billing-table panel"><header class="billing-table-header"><div><h3>Credit purchase history</h3><p>Cryptographically signed logs of compute and reserve debits.</p></div><div class="billing-actions"><button type="button" class="outline-button" (click)="exportCsv()">Export CSV</button><button type="button" class="outline-button">Filter By Service⌄</button></div></header><div class="table-scroll"><table><thead><tr><th>Date</th><th>Description</th><th>Reference ID</th><th>Final balance</th><th>Status</th></tr></thead><tbody><tr><td>2026-03-29 · 08:42</td><td>Team upgrade</td><td>TXN-98421-STR</td><td>1,000 CR</td><td><span class="table-pill table-pill--green">Spent</span></td></tr><tr><td>2026-03-29 · 08:42</td><td>Initial subscription</td><td>TXN-98421-STR</td><td>1,000 CR</td><td><span class="table-pill table-pill--green">Spent</span></td></tr></tbody></table></div><footer class="panel-footer"><span>2 transactions</span><span>Page 1 of 1 <b>• Network synchronized</b></span></footer></article>
+
+      <div class="plans-heading"><h2>Choose your plan</h2><span>Last opened : 17 Sep 2026</span></div>
+      <div class="plans-grid">
+        @for (plan of billingPlans; track plan.name) {
+          <article class="plan-card" [class.plan-card--dark]="plan.dark" [class.plan-card--selected]="selectedPlan === plan.name">
+            @if (plan.popular) { <span class="popular-tag">MOST POPULAR</span> }
+            <div class="plan-card-top"><span>{{ plan.code }}</span><b>{{ plan.badge }}</b></div><h3>{{ plan.name }}</h3><p>{{ plan.description }}</p><div class="plan-limits"><strong>{{ plan.projects }}</strong><span>/ Max projects</span><b>{{ plan.credits }}</b><b>{{ plan.storage }}</b></div><div class="plan-apps"><strong>Applications</strong><span>✓ Scribe</span><span>✓ Scribe Mainframe</span></div><button type="button" (click)="choosePlan(plan)">{{ selectedPlan === plan.name ? 'Current plan' : 'Choose plan' }}</button>
+          </article>
+        }
+      </div>
+      <p class="sr-status" role="status">{{ selectedPlan }} is selected.</p>
+    </section>
+    </main>
+  </div>
+</div>
+
+
