@@ -27,16 +27,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(1480px, calc(100% - 64px));
+  width: min(1480px, 100%);
   min-height: 104px;
   margin-inline: auto;
+  padding-inline: 42px;
+  box-sizing: border-box;
 }
 
 .site-logo {
   display: inline-flex;
-  flex: 0 0 92px;
+  flex: 0 0 146px;
   align-items: center;
-  width: 92px;
+  width: 146px;
 }
 
 .site-logo img {
@@ -65,7 +67,8 @@
 }
 
 .primary-navigation a:hover,
-.primary-navigation a:focus-visible {
+.primary-navigation a:focus-visible,
+.primary-navigation a[aria-current='page'] {
   color: var(--orange);
 }
 
@@ -87,11 +90,9 @@
 
 .hero {
   position: relative;
-  display: flex;
+  height: 520px;
   min-height: 520px;
-  align-items: center;
   overflow: hidden;
-  padding: 72px 0 84px;
   background: #2a2a2e;
   box-sizing: border-box;
 }
@@ -105,18 +106,35 @@
 }
 
 .hero__image {
-  object-fit: cover;
-  object-position: center 45%;
+  object-fit: fill;
+  object-position: center bottom;
   animation: hero-image-enter 1.2s ease-out both;
 }
 
 .hero__overlay {
-  background: linear-gradient(90deg, rgb(42 42 46 / 90%) 0%, rgb(42 42 46 / 55%) 75%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    #2a2a2e 0%,
+    #2a2a2e 41.908%,
+    rgb(78 78 85 / 62%) 65.686%,
+    transparent 98.906%
+  );
+}
+
+.hero__overlay--banking {
+  background: linear-gradient(
+    90deg,
+    #2a2a2e 0%,
+    #2a2a2e 37.711%,
+    rgb(78 78 85 / 62%) 57.993%,
+    transparent 98.906%
+  );
 }
 
 .hero__content {
   position: relative;
   z-index: 1;
+  padding-top: 100px;
 }
 
 .eyebrow {
@@ -133,11 +151,13 @@
   display: flex;
   align-items: center;
   gap: 27px;
-  margin-bottom: 20px;
-  color: #d5d5d4;
-  font-size: 15px;
+  margin-bottom: 17px;
+  color: #d6d6da;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 16px;
   font-weight: 400;
   letter-spacing: 0;
+  animation: hero-copy-enter 500ms ease-out both;
 }
 
 .hero__eyebrow span {
@@ -148,76 +168,135 @@
 }
 
 .hero h1 {
-  max-width: 1000px;
+  max-width: 995px;
   margin: 0;
   color: #fff;
-  font-size: clamp(48px, 4.3vw, 75px);
+  font-size: clamp(48px, 4.32vw, 74.56px);
   font-weight: 600;
-  letter-spacing: -2.6px;
-  line-height: 0.98;
+  letter-spacing: 0;
+  line-height: 1;
+  animation: hero-copy-enter 800ms 280ms ease-out both;
 }
 
-.hero h1 span,
+.hero h1 .hero__title-accent,
 .section-title span {
   color: var(--orange);
 }
 
 .hero__description {
-  margin: 24px 0 0;
-  color: #cbcdcb;
+  max-width: 698px;
+  margin: 17px 0 0;
+  color: #d6d6da;
+  font-family: Roboto, Arial, sans-serif;
   font-size: 20px;
-  line-height: 1.5;
+  line-height: 1.2;
+  animation: hero-copy-enter 1100ms 540ms ease-out both;
 }
 
 .hero__pagination {
   position: absolute;
-  z-index: 1;
-  bottom: 31px;
+  z-index: 2;
+  bottom: 4px;
   left: 50%;
-  width: 82px;
+  display: flex;
+  align-items: center;
   transform: translateX(-50%);
 }
 
-.hero__pagination img {
+.hero__dot {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  margin-inline: -2.68px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero__dot img {
   display: block;
-  width: 100%;
-  height: auto;
 }
 
-.hero-baseline {
-  display: flex;
-  min-height: 44px;
+.hero__cta {
+  position: absolute;
+  z-index: 2;
+  right: max(24px, calc((100% - 1240px) / 2));
+  bottom: 22px;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
-  padding: 8px 24px;
-  background: #424246;
-}
-
-.hero-baseline a {
-  color: #bdcedf;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color 180ms ease;
-}
-
-.hero-baseline a span {
-  color: var(--orange);
-}
-
-.hero-baseline a:hover,
-.hero-baseline a:focus-visible {
+  gap: 7px;
+  padding: 14px 24px;
+  border-radius: 4px;
+  background: var(--orange);
   color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background-color 180ms ease;
 }
 
-.hero-baseline__separator {
-  width: 1px;
-  height: 14px;
-  background: rgb(255 255 255 / 48%);
-  transform: rotate(90deg);
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  background: #f56524;
+}
+
+.hero__pause {
+  position: absolute;
+  z-index: 2;
+  bottom: 4px;
+  left: calc(50% + 55px);
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero__pause-icon {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.hero__pause-icon::before,
+.hero__pause-icon::after {
+  position: absolute;
+  top: 1px;
+  width: 2px;
+  height: 10px;
+  background: #fff;
+  content: '';
+}
+
+.hero__pause-icon::before {
+  left: 3px;
+}
+
+.hero__pause-icon::after {
+  right: 3px;
+}
+
+.hero__pause-icon--paused::before {
+  top: 1px;
+  left: 3px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid #fff;
+  background: transparent;
+}
+
+.hero__pause-icon--paused::after {
+  display: none;
 }
 
 .section {
@@ -1056,6 +1135,18 @@
   }
 }
 
+@keyframes hero-copy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes logo-scroll {
   to {
     transform: translateX(-50%);
@@ -1065,6 +1156,7 @@
 @media (max-width: 1100px) {
   .site-header__inner {
     width: calc(100% - 48px);
+    padding-inline: 0;
   }
 
   .primary-navigation {
@@ -1209,7 +1301,12 @@
   }
 
   .hero {
+    height: 480px;
     min-height: 480px;
+  }
+
+  .hero__content {
+    padding-top: 72px;
   }
 
   .hero h1 {
@@ -1307,8 +1404,12 @@
   }
 
   .hero {
-    min-height: 450px;
-    padding-block: 60px 76px;
+    height: 540px;
+    min-height: 540px;
+  }
+
+  .hero__content {
+    padding-top: 56px;
   }
 
   .hero__overlay {
@@ -1329,19 +1430,15 @@
     font-size: 16px;
   }
 
-  .hero-baseline {
-    gap: 10px;
-    justify-content: space-around;
-    padding-inline: 14px;
+  .hero__cta {
+    right: 20px;
+    bottom: 52px;
+    padding: 12px 18px;
+    font-size: 14px;
   }
 
-  .hero-baseline a {
-    font-size: 10px;
-    letter-spacing: 0.7px;
-  }
-
-  .hero-baseline__separator {
-    height: 11px;
+  .hero__pause {
+    left: calc(50% + 55px);
   }
 
   .section {

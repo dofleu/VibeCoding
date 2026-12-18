@@ -22,6 +22,7 @@
         aria-label="Navigation principale"
         [class.primary-navigation--open]="menuOpen"
       >
+        <a routerLink="/" aria-current="page" (click)="closeMenu()">Accueil</a>
         <a routerLink="/agence" (click)="closeMenu()">Agence</a>
         <a routerLink="/oiaomcp" (click)="closeMenu()">IA &amp; Agents</a>
         <a routerLink="/academie" (click)="closeMenu()">Académie</a>
@@ -33,34 +34,94 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero__image" src="assets/oiaomcp/home/hero.png" alt="" />
-      <div class="hero__overlay" aria-hidden="true"></div>
-      <div class="hero__content content-width reveal">
-        <p class="eyebrow hero__eyebrow"><span></span>Talents augmentés · Excellence technique</p>
-        <h1 id="hero-title">
-          Des équipes<br />
-          <span>augmentées</span><br />
-          par la pratique.
-        </h1>
-        <p class="hero__description">
-          Des experts de la transformation, augmentés et engagés pour l’avenir.
-        </p>
+    <section
+      class="hero"
+      role="region"
+      aria-label="À la une"
+      aria-roledescription="carrousel"
+      (mouseenter)="pauseHeroRotation()"
+      (focusin)="pauseHeroRotation()"
+    >
+      @let slide = heroSlides[heroSlideIndex()];
+      <img class="hero__image" [src]="slide.image" alt="" />
+      <div
+        class="hero__overlay"
+        [class.hero__overlay--banking]="heroSlideIndex() === 1"
+        aria-hidden="true"
+      ></div>
+      @for (displayedSlide of heroSlides; track displayedSlide.eyebrow; let index = $index) {
+        @if (index === heroSlideIndex()) {
+          <div
+            class="hero__content content-width"
+            role="group"
+            aria-roledescription="diapositive"
+            [attr.aria-label]="'Diapositive ' + (heroSlideIndex() + 1) + ' sur ' + heroSlides.length"
+            aria-live="off"
+          >
+            <p class="eyebrow hero__eyebrow">
+              <span aria-hidden="true"></span>
+              {{ slide.eyebrow }}
+            </p>
+            <h1 id="hero-title">
+              @for (line of slide.titleLines; track line.text; let last = $last) {
+                <span [class.hero__title-accent]="line.accent">{{ line.text }}</span>
+                @if (!last) {
+                  <br />
+                }
+              }
+            </h1>
+            <p class="hero__description">{{ slide.description }}</p>
+          </div>
+        }
+      }
+      @if (slide.route) {
+        <a class="hero__cta" [routerLink]="slide.route">
+          {{ slide.ctaLabel }} <span aria-hidden="true">→</span>
+        </a>
+      } @else {
+        <a class="hero__cta" [href]="slide.href">
+          {{ slide.ctaLabel }} <span aria-hidden="true">→</span>
+        </a>
+      }
+      <div class="hero__pagination" role="group" aria-label="Choisir la diapositive">
+        @for (heroSlide of heroSlides; track heroSlide.eyebrow; let index = $index) {
+          <button
+            class="hero__dot"
+            type="button"
+            [attr.aria-label]="
+              index === heroSlideIndex()
+                ? 'Diapositive ' + (index + 1) + ' sur 4, affichée'
+                : 'Afficher la diapositive ' + (index + 1) + ' sur 4'
+            "
+            [attr.aria-current]="index === heroSlideIndex() ? 'true' : null"
+            [attr.aria-pressed]="index === heroSlideIndex()"
+            (click)="selectHeroSlide(index)"
+          >
+            <img
+              [src]="
+                index === heroSlideIndex()
+                  ? 'assets/oiaomcp/home/hero-dot-active.svg'
+                  : 'assets/oiaomcp/home/hero-dot.svg'
+              "
+              alt=""
+            />
+          </button>
+        }
       </div>
-      <div class="hero__pagination" aria-hidden="true">
-        <img src="assets/oiaomcp/carousel-pagination.svg" alt="" />
-      </div>
+      <button
+        class="hero__pause"
+        type="button"
+        [attr.aria-label]="heroRotationPaused() ? 'Relancer le carrousel' : 'Mettre le carrousel en pause'"
+        (click)="toggleHeroRotation()"
+      >
+        <span
+          class="hero__pause-icon"
+          [class.hero__pause-icon--paused]="heroRotationPaused()"
+          aria-hidden="true"
+        ></span>
+      </button>
+      <p class="visually-hidden" aria-live="polite" aria-atomic="true">{{ heroAnnouncement() }}</p>
     </section>
-
-    <nav class="hero-baseline" aria-label="Nos engagements">
-      <a href="#approche"><span>O</span>bserver</a>
-      <span class="hero-baseline__separator" aria-hidden="true"></span>
-      <a href="#careers"><span>A</span>ugmenter</a>
-      <span class="hero-baseline__separator" aria-hidden="true"></span>
-      <a href="#academie"><span>I</span>nnover</a>
-      <span class="hero-baseline__separator" aria-hidden="true"></span>
-      <a href="#contact"><span>O</span>pérer</a>
-    </nav>
 
     <section class="section section--mist" id="agents" aria-labelledby="agents-title">
       <div class="content-width introduction">
@@ -118,7 +179,11 @@
       </div>
     </section>
 
-    <section class="section section--mist client-section" aria-labelledby="clients-title">
+    <section
+      class="section section--mist client-section"
+      id="clients"
+      aria-labelledby="clients-title"
+    >
       <div class="content-width">
         <div class="client-introduction">
           <img

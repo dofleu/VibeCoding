@@ -1,4 +1,11 @@
-import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 interface PageCard {
@@ -16,6 +23,16 @@ interface ClientLogo {
   src: string;
 }
 
+interface HeroSlide {
+  eyebrow: string;
+  titleLines: { text: string; accent?: boolean }[];
+  description: string;
+  image: string;
+  ctaLabel: string;
+  href?: string;
+  route?: string;
+}
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -26,6 +43,63 @@ interface ClientLogo {
 export class Home implements AfterViewInit, OnDestroy {
   protected menuOpen = false;
   protected logosPaused = false;
+  protected readonly heroSlideIndex = signal(0);
+  protected readonly heroRotationPaused = signal(false);
+  protected readonly heroAnnouncement = signal('');
+
+  readonly heroSlides: HeroSlide[] = [
+    {
+      eyebrow: 'Talents augmentés · Excellence technique',
+      titleLines: [
+        { text: 'Des équipes' },
+        { text: 'augmentées', accent: true },
+        { text: 'par la pratique' },
+      ],
+      description:
+        'Conseil, IA et agilité : nous faisons progresser vos équipes sur leurs situations de travail réelles.',
+      image: 'assets/oiaomcp/home/hero-slide-1.png',
+      ctaLabel: 'Découvrir',
+      href: '#approche',
+    },
+    {
+      eyebrow: 'Banque & Assurance',
+      titleLines: [
+        { text: 'La transformation' },
+        { text: 'au contact', accent: true },
+        { text: 'de vos métiers' },
+      ],
+      description:
+        'Produit, data et IA au service de vos parcours clients, de vos opérations et de vos exigences de conformité.',
+      image: 'assets/oiaomcp/home/hero-slide-2.png',
+      ctaLabel: 'Découvrir',
+      href: '#clients',
+    },
+    {
+      eyebrow: 'OAIO Académie',
+      titleLines: [
+        { text: 'Apprendre l’IA' },
+        { text: 'en la pratiquant', accent: true },
+      ],
+      description:
+        'Des parcours IA et Agile pour les business analysts, Product Owners et Scrum Masters, directement applicables.',
+      image: 'assets/oiaomcp/home/hero-slide-3.png',
+      ctaLabel: 'Voir les formations',
+      route: '/academie',
+    },
+    {
+      eyebrow: 'Carrières',
+      titleLines: [
+        { text: 'Construisez' },
+        { text: 'ce qui transforme', accent: true },
+        { text: 'le réel' },
+      ],
+      description:
+        'Rejoignez une équipe qui mêle conseil, produit, data, cloud et IA, avec des missions à impact visible.',
+      image: 'assets/oiaomcp/home/hero-slide-4.png',
+      ctaLabel: 'Voir les postes',
+      href: 'mailto:contact@oaio.com?subject=Candidature%20OAIO',
+    },
+  ];
 
   readonly highlights: PageCard[] = [
     {
@@ -141,10 +215,19 @@ export class Home implements AfterViewInit, OnDestroy {
   ];
 
   private revealObserver?: IntersectionObserver;
+  private heroRotationTimer?: number;
 
   constructor(private readonly host: ElementRef<HTMLElement>) {}
 
   ngAfterViewInit(): void {
+    if (typeof window !== 'undefined') {
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        this.heroRotationPaused.set(true);
+      } else {
+        this.startHeroRotation();
+      }
+    }
+
     if (
       typeof IntersectionObserver === 'undefined' ||
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -172,7 +255,30 @@ export class Home implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.stopHeroRotation();
     this.revealObserver?.disconnect();
+  }
+
+  protected selectHeroSlide(index: number): void {
+    this.heroSlideIndex.set(index);
+    this.pauseHeroRotation();
+    const slide = this.heroSlides[index];
+    this.heroAnnouncement.set(
+      `Diapositive ${index + 1} sur ${this.heroSlides.length} : ${slide.eyebrow}. ${slide.titleLines.map((line) => line.text).join(' ')}.`,
+    );
+  }
+
+  protected pauseHeroRotation(): void {
+    this.stopHeroRotation();
+    this.heroRotationPaused.set(true);
+  }
+
+  protected toggleHeroRotation(): void {
+    if (this.heroRotationPaused()) {
+      this.startHeroRotation();
+    } else {
+      this.pauseHeroRotation();
+    }
   }
 
   protected toggleMenu(): void {
@@ -185,6 +291,27 @@ export class Home implements AfterViewInit, OnDestroy {
 
   protected toggleLogos(): void {
     this.logosPaused = !this.logosPaused;
+  }
+
+  private startHeroRotation(): void {
+    if (this.heroRotationTimer !== undefined || typeof window === 'undefined') {
+      return;
+    }
+
+    this.heroRotationPaused.set(false);
+    this.heroAnnouncement.set('');
+    this.heroRotationTimer = window.setInterval(() => {
+      this.heroSlideIndex.update((index) => (index + 1) % this.heroSlides.length);
+    }, 6000);
+  }
+
+  private stopHeroRotation(): void {
+    if (this.heroRotationTimer === undefined || typeof window === 'undefined') {
+      return;
+    }
+
+    window.clearInterval(this.heroRotationTimer);
+    this.heroRotationTimer = undefined;
   }
 
   @HostListener('document:keydown.escape')
