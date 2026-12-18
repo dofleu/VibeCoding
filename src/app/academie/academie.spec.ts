@@ -25,10 +25,15 @@ describe('Academie', () => {
     expect(page.querySelectorAll('.principle-card')).toHaveLength(3);
     expect(page.querySelectorAll('.agile-course')).toHaveLength(6);
     expect(page.querySelectorAll('.ai-course')).toHaveLength(3);
-    expect(page.querySelector('.hero__visual img')?.getAttribute('src')).toBe(
-      'assets/academie/certification-image.jpg',
+    expect(page.querySelector('.hero__background')?.getAttribute('src')).toBe(
+      'assets/academie/original/hero-photo.jpeg',
     );
-    expect(page.querySelector('.hero__actions a[href="/academie#parcours-ia"]')).toBeTruthy();
+    expect(page.querySelector('.certification-visual img')?.getAttribute('src')).toBe(
+      'assets/academie/original/certification-photo.jpeg',
+    );
+    expect(page.querySelector('.hero__description')?.textContent).toContain(
+      'comprendre, tester et intégrer l’IA',
+    );
     expect(page.querySelector('.site-footer')).toBeTruthy();
   });
 
@@ -80,9 +85,6 @@ describe('Academie', () => {
     aiSection.scrollIntoView = aiScroll;
     firstAgileCourse.scrollIntoView = agileScroll;
 
-    page
-      .querySelector<HTMLAnchorElement>('.hero__actions a[href="/academie#parcours-ia"]')!
-      .click();
     page.querySelector<HTMLAnchorElement>('.training-type-card a[href="/academie#parcours-ia"]')!
       .click();
     page
@@ -90,7 +92,7 @@ describe('Academie', () => {
       .click();
 
     expect(aiScroll).toHaveBeenCalledWith(expect.objectContaining({ block: 'start' }));
-    expect(aiScroll).toHaveBeenCalledTimes(2);
+    expect(aiScroll).toHaveBeenCalledTimes(1);
     expect(agileScroll).toHaveBeenCalledWith(expect.objectContaining({ block: 'start' }));
   });
 

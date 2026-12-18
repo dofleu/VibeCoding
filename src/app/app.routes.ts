@@ -5,7 +5,7 @@ import { Actualites } from './actualites/actualites';
 import { ArticleIa } from './actualites/article-ia';
 import { Dashboard } from './dashboard/dashboard';
 import { Home } from './home/home';
-import { Oiaomcp } from './oiaomcp/oiaomcp';
+import { Agentia } from './agentia/agentia';
 
 export const routes: Routes = [
   { path: '', component: Home, pathMatch: 'full', title: 'OAIO — Accueil' },
@@ -14,6 +14,6 @@ export const routes: Routes = [
   { path: 'actualites/ia-en-entreprise', component: ArticleIa, title: 'OAIO — IA en entreprise' },
   { path: 'actualites', component: Actualites, title: 'OAIO — Actualités' },
   { path: 'dashboard', component: Dashboard, title: 'Dashboard' },
-  { path: 'oiaomcp', component: Oiaomcp, title: 'OAIO — IA & Agents' },
+  { path: 'oiaomcp', component: Agentia, title: 'OAIO — IA & Agents' },
   { path: '**', redirectTo: '' },
 ];

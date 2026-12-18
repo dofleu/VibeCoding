@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { Oiaomcp } from './oiaomcp';
+import { Agentia } from './agentia';
 
-describe('Oiaomcp', () => {
-  let fixture: ComponentFixture<Oiaomcp>;
+describe('Agentia', () => {
+  let fixture: ComponentFixture<Agentia>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Oiaomcp],
+      imports: [Agentia],
       providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Oiaomcp);
+    fixture = TestBed.createComponent(Agentia);
     await fixture.whenStable();
   });
 

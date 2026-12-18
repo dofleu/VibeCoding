@@ -9,13 +9,13 @@ interface ContentCard {
 }
 
 @Component({
-  selector: 'app-oiaomcp',
+  selector: 'app-agentia',
   standalone: true,
   imports: [RouterLink],
-  templateUrl: './oiaomcp.html',
-  styleUrl: './oiaomcp.css',
+  templateUrl: './agentia.html',
+  styleUrl: './agentia.css',
 })
-export class Oiaomcp implements AfterViewInit, OnDestroy {
+export class Agentia implements AfterViewInit, OnDestroy {
   protected menuOpen = false;
 
   readonly challenges: ContentCard[] = [

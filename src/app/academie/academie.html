@@ -23,6 +23,7 @@
         aria-label="Navigation principale"
         [class.primary-navigation--open]="menuOpen"
       >
+        <a routerLink="/" (click)="closeMenu()">Accueil</a>
         <a routerLink="/agence" (click)="closeMenu()">Agence</a>
         <a routerLink="/oiaomcp" (click)="closeMenu()">IA &amp; Agents</a>
         <a class="is-current" routerLink="/academie" aria-current="page" (click)="closeMenu()">
@@ -39,52 +40,23 @@
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
+      <img
+        class="hero__background"
+        src="assets/academie/original/hero-photo.jpeg"
+        alt=""
+        aria-hidden="true"
+      />
       <div class="hero__content content-width">
         <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow"><span aria-hidden="true"></span>OAIO Académie / terrain réel</p>
+          <p class="eyebrow hero__eyebrow"><span aria-hidden="true"></span>OAIO Académie</p>
           <h1 id="hero-title">
             Passer de l’IA théorique<br />
-            <span>à l’IA pratiquée.</span>
+            <span>à l’IA pratiquée</span>
           </h1>
           <p class="hero__description">
             OAIO Académie aide les équipes à comprendre, tester et intégrer l’IA dans leurs usages
             quotidiens. Pas une formation théorique.
           </p>
-          <div class="hero__actions">
-            <a
-              class="button button--primary"
-              href="/academie#parcours-ia"
-              (click)="scrollToAiFromTypes($event)"
-            >
-              Explorer les formations <span aria-hidden="true">↗</span>
-            </a>
-            <a class="button button--quiet" href="mailto:contact@oaio.com?subject=Former%20mon%20%C3%A9quipe">
-              Former mon équipe
-            </a>
-          </div>
-          <div class="hero__metrics" aria-label="Format pédagogique">
-            <p><strong>30%</strong><span>théorie utile</span></p>
-            <p><strong>70%</strong><span>ateliers pratiques</span></p>
-          </div>
-        </div>
-
-        <div class="hero__visual">
-          <div class="hero__visual-frame">
-            <img
-              src="assets/academie/certification-image.jpg"
-              alt="Une équipe échange autour d’un atelier de formation"
-            />
-            <div class="hero__visual-label">
-              <span aria-hidden="true"></span>
-              Apprendre en faisant
-            </div>
-          </div>
-          <div class="hero__visual-card">
-            <span>FORMAT OAIO</span>
-            <strong>Des cas réels.<br />Des réflexes durables.</strong>
-            <a href="#parcours-ia">Découvrir la méthode <span aria-hidden="true">→</span></a>
-          </div>
-          <span class="hero__visual-index" aria-hidden="true">01 / 03</span>
         </div>
       </div>
     </section>
@@ -92,7 +64,7 @@
     <section class="section section--mist certification-section" aria-labelledby="certifications-title">
       <div class="content-width certification-layout">
         <div class="certification-copy">
-          <p class="eyebrow reveal">Un cadre qui rassure</p>
+          <p class="eyebrow reveal">Nos certifications</p>
           <h2 class="section-title reveal" id="certifications-title">
             Nos certifications,<br />
             <span>professionnelles</span>
@@ -134,14 +106,10 @@
         </div>
 
         <div class="certification-visual reveal">
-          <img src="assets/academie/digital-universe.png" alt="" />
-          <div class="certification-visual__caption">
-            <span>Apprendre</span>
-            <span aria-hidden="true">/</span>
-            <span>Tester</span>
-            <span aria-hidden="true">/</span>
-            <span>Transmettre</span>
-          </div>
+          <img
+            src="assets/academie/original/certification-photo.jpeg"
+            alt="Un formateur échange avec une équipe autour d’un ordinateur"
+          />
         </div>
       </div>
     </section>
@@ -169,12 +137,7 @@
     </section>
 
     <div class="training-image" aria-hidden="true">
-      <img src="assets/academie/training-image.png" alt="" />
-      <div class="training-image__caption">
-        <span>Le terrain comme point de départ</span>
-        <span aria-hidden="true">—</span>
-        <span>La pratique comme accélérateur</span>
-      </div>
+      <img src="assets/academie/original/training-photo.jpeg" alt="" />
     </div>
 
     <section class="training-types" id="formations" aria-labelledby="training-types-title">
@@ -367,7 +330,7 @@
     <div class="site-footer__main">
       <div class="site-footer__brand">
         <a class="footer-logo" routerLink="/" aria-label="OAIO, retour à l’accueil">
-          <img src="assets/agence/footer-logo.svg" alt="" />
+            <img src="assets/academie/original/footer-logo.svg" alt="" />
         </a>
         <p>
           Une équipe augmentée, qui associe conseil, IA<br class="desktop-break" />
